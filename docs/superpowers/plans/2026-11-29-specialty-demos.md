@@ -81,7 +81,7 @@ If a page fails, send the implementer one concrete fix list. After two rounds, t
 
 | 31 | 32 | 33 | 34 | 35 | 36 | 37 |
 |---|---|---|---|---|---|---|
-| slate skin. | Hopscotch Paediatrics | Marigold Children's Clinic | Gumdrop Paediatric Centre | Optotype Eye Studio | Golden Hour Eye Centre | Skyline Laser Vision Clinic |
+| slate skin. | Hopscotch Paediatrics | Marigold Children's Clinic | Gumdrop Paediatric Centre | Optotype Eye Studio | Golden Hour Eye Centre | Harbour Laser Vision Clinic |
 
 - [ ] **Step 2: Confirm all 30 font families exist on Google Fonts.** Run:
   `for f in "DM+Serif+Display" "Hanken+Grotesk" "Newsreader" "Albert+Sans" "Onest" "Literata" "Bodoni+Moda" "Mulish" "Gabarito" "Be+Vietnam+Pro" "Spectral" "Mukta" "Gloock" "Instrument+Sans" "Familjen+Grotesk" "Schibsted+Grotesk" "Urbanist" "Rubik" "Lilita+One" "Lexend" "Poppins" "Hind" "Comfortaa" "Noto+Sans" "Young+Serif" "Inter+Tight" "Epilogue" "Overpass" "Josefin+Sans" "Open+Sans"; do printf "%s " "$f"; curl -s -o /dev/null -w "%{http_code}\n" "https://fonts.googleapis.com/css2?family=$f&display=swap"; done`
@@ -274,7 +274,7 @@ If a page fails, send the implementer one concrete fix list. After two rounds, t
 ## Task 5: Eye care batch (pages 35 to 37)
 
 **Files:**
-- Create: `35-verity-eye-chart.html`, `36-amberlight-eye-iris.html`, `37-horizon-laser-vision.html`
+- Create: `35-verity-eye-chart.html`, `36-amberlight-eye-iris.html`, `37-skyline-laser-vision.html`
 - Modify: `tools/demos.json` (coordinator)
 
 **Interfaces:**
@@ -284,7 +284,7 @@ If a page fails, send the implementer one concrete fix list. After two rounds, t
 - [ ] **Step 2: Register the pages** by adding to `tools/demos.json`:
   `"35-verity-eye-chart.html": { "fonts": ["Young Serif", "Inter Tight"], "signature": "chart-focus" },`
   `"36-amberlight-eye-iris.html": { "fonts": ["Epilogue", "Overpass"], "signature": "pupil-light" },`
-  `"37-horizon-laser-vision.html": { "fonts": ["Josefin Sans", "Open Sans"], "signature": "highlighter-sweep" },`
+  `"37-skyline-laser-vision.html": { "fonts": ["Josefin Sans", "Open Sans"], "signature": "highlighter-sweep" },`
   Re-run step 1. Expected: "does not exist".
 - [ ] **Step 3: Dispatch three Haiku implementers in parallel** as in Task 1.
 - [ ] **Step 4: Verify and review** each page with the Review checklist.
@@ -306,8 +306,8 @@ If a page fails, send the implementer one concrete fix list. After two rounds, t
 - Copy seeds: eye exam Rs 500; cataract consultation Rs 600; Mon to Sat 9 to 6.
 - Card: tag "Luxury & Premium"; "A cinematic amber page with an iris whose pupil follows the room light."; badge "Pupil slider"; locality Thiruvanmiyur.
 
-#### Page 37 · `37-horizon-laser-vision.html`
-- Clinic: Horizon Laser Vision Clinic, Pallavaram. Dr. Imran Sheikh. Fonts Josefin Sans / Open Sans. Style filter: modern.
+#### Page 37 · `37-skyline-laser-vision.html`
+- Clinic: Skyline Laser Vision Clinic, Pallavaram. Dr. Imran Sheikh. Fonts Josefin Sans / Open Sans. Style filter: modern.
 - Mood: flat and saturated. Full-bleed blue hero, oversized light-weight white headline with a lime highlighter block behind the key phrase "vision correction", a white rounded booking card in the hero, lime primary button.
 - Nav: Treatments, Prices, Surgeon, Visit + Book. Sections: hero with the booking form; "Treatments"; "Prices and instalments" (invented, modest); "Dr. Imran"; contact.
 - Signature `highlighter-sweep`: the highlighter block sweeps behind the key phrase once on load (about 1 second, one CSS animation). The hero form validates name and phone inline, and shows a confirmation message in place on submit (no network). Observable: the highlight draws once; submitting an empty form shows messages next to the empty fields; a valid submit shows "Request received" in the card; with JS off the highlight is already drawn and the form shows the call and WhatsApp links.
@@ -326,7 +326,7 @@ If a page fails, send the implementer one concrete fix list. After two rounds, t
 - Produces: `assets/shots/<name>.jpg` (1280 wide, under 225KB), `<name>-m.jpg` (390 phone, under 150KB), `<name>-640.jpg` (thumbnail, 92,160 bytes or less), used by the cards in Task 8.
 
 - [ ] **Step 1: Write the failing check.** Run: `python3 -I tools/make-thumbs.py --check` Expected: still passes for the 22 (no new files yet); run `ls assets/shots | grep -c "^2[3-9]\|^3[0-7]"` Expected: `0`.
-- [ ] **Step 2: Shoot the 15 pages.** Run: `node tools/shoot.cjs 23-arcade-dental-geometric.html 24-sandalwood-dental-calm.html 25-dr-rao-dental-solo.html 26-willow-womens-botanical.html 27-saffron-womens-friendly.html 28-rosemary-womens-blush.html 29-umber-skin-cream.html 30-ember-skin-terracotta.html 31-indigo-skin-wordmark.html 32-skippingstones-kids-path.html 33-bluebell-kids-pastel.html 34-jellybean-kids-panels.html 35-verity-eye-chart.html 36-amberlight-eye-iris.html 37-horizon-laser-vision.html` Expected: every line OK and `SUMMARY` with no failures (a failure for fallback fonts means Google Fonts is unreachable: fix access, do not commit fallback shots).
+- [ ] **Step 2: Shoot the 15 pages.** Run: `node tools/shoot.cjs 23-arcade-dental-geometric.html 24-sandalwood-dental-calm.html 25-dr-rao-dental-solo.html 26-willow-womens-botanical.html 27-saffron-womens-friendly.html 28-rosemary-womens-blush.html 29-umber-skin-cream.html 30-ember-skin-terracotta.html 31-indigo-skin-wordmark.html 32-skippingstones-kids-path.html 33-bluebell-kids-pastel.html 34-jellybean-kids-panels.html 35-verity-eye-chart.html 36-amberlight-eye-iris.html 37-skyline-laser-vision.html` Expected: every line OK and `SUMMARY` with no failures (a failure for fallback fonts means Google Fonts is unreachable: fix access, do not commit fallback shots).
 - [ ] **Step 3: Make thumbnails.** Run: `python3 -I tools/make-thumbs.py` then `python3 -I tools/make-thumbs.py --check` Expected: all thumbnails up to date.
 - [ ] **Step 4: Look at the results.** Build a contact sheet of the 15 desktop shots in the scratchpad and view it. Expected: fifteen visibly different layouts, no popups, no blank heroes.
 - [ ] **Step 5: Commit and push:** `git add assets/shots && git commit -m "Screenshots and thumbnails for demos 23 to 37"`; `git push origin main-ag7yrd`.
