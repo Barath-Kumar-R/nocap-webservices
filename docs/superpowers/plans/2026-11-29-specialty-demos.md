@@ -45,7 +45,12 @@ You are building ONE demo page for NoCap Webservices, a design portfolio. The cl
 5. Exactly one element with `data-signature="{id}"` (id from your brief). It must behave as the brief's "Observable" says, work by keyboard, leave the page fully readable, and fall back to readable static content with JS off or reduced motion.
 6. Type and tap: body 16px or more; every paragraph and every text element 14px or more; paragraphs over 80 characters 16px or more; buttons, CTAs, phone and WhatsApp links at least 44x44 at 390px; strong contrast; visible focus.
 7. Motion: only the signature moves. Nothing loops forever under reduced motion; no requestAnimationFrame loop; transitions 600ms or less. Reveal-on-scroll styles must never hide an `h1` or `h2` when JS is off.
-8. Look and copy: asymmetric, varied section layouts; designed mobile layout (not just stacked); inline SVG illustration instead of photos; no emoji; no purple-to-blue gradients, gradient-text headlines or rows of identical shadowed cards as the whole page; short specific copy with invented but plausible local detail; banned words never; healthcare rules from the plan's Global Constraints.
+8. Look and copy: asymmetric, varied section layouts; designed mobile layout (not just stacked); inline SVG illustration instead of photos, specific to the specialty (no generic avatar figures); no emoji; no purple-to-blue gradients, gradient-text headlines or rows of identical shadowed cards as the whole page; short specific copy with invented but plausible local detail; banned words never; healthcare rules from the plan's Global Constraints.
+   - **Labels:** no small all-caps or letter-spaced label above a heading that repeats the heading, and no numbered labels ("01 ·") unless the content really is a sequence. The hero may carry one small label when it holds real information, such as the locality.
+   - **Headlines:** no single-word italic or colour accent inside any `h2`. At most one accent in the whole page, in the hero, on a phrase of three or more words.
+   - **Services:** do not default to a grid of equal bordered boxes with a small icon each; vary the form (list with prices, bento, rows, tabs, stacked bands) to suit the page.
+8a. Phone (390px): the `h1` and the primary booking button are both visible in the first screen above the sticky bar; no illustration comes before the `h1` in the order of the page; the navigation fits in one row (or is compact); the header's own Book button is hidden on phone because the sticky bar already carries Book.
+8b. The first `<p>` in the document must be a body-text paragraph set in the body font (`tools/shoot.cjs` checks the fonts on the first `h1` and the first `p`). Use a `div` or `span` for small labels, not a `p`.
 9. Never use a real clinic, doctor, brand, template or website name, in any form, anywhere in the file.
 10. Last step: `node tools/apply-polish.cjs <file> --bg=<dark brand colour> --fg=<light colour> --accent=<primary button colour> --book=#contact`. Then `node tools/check.cjs <file>` until every line is PASS (fix the page, not the checker).
 11. Touch only your page file. Do not run git. Do not edit `tools/`, `index.html` or any other page.
@@ -59,7 +64,8 @@ You are building ONE demo page for NoCap Webservices, a design portfolio. The cl
 - [ ] Screenshots viewed (1280 wide and 390 phone): `node tools/shoot.cjs <file> --out=<scratch dir>`
 - [ ] The signature exercised once with Playwright (pointer, click or keyboard) and the "Observable" confirmed
 - [ ] JS-off read of the signature region (Playwright with `javaScriptEnabled: false`): its content is readable
-- [ ] No AI tells; layout visibly differs from the other pages in its batch; copy plain and specific
+- [ ] No AI tells (labels, numbered markers, single-word accents, icon-box grids); layout visibly differs from the other pages in its batch; copy plain and specific
+- [ ] Phone shot: `h1` and Book visible in the first screen, nav on one row, no illustration before the `h1`
 
 If a page fails, send the implementer one concrete fix list. After two rounds, the coordinator rewrites the page.
 
