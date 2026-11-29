@@ -51,6 +51,9 @@ You are building ONE demo page for NoCap Webservices, a design portfolio. The cl
    - **Services:** do not default to a grid of equal bordered boxes with a small icon each; vary the form (list with prices, bento, rows, tabs, stacked bands) to suit the page.
 8a. Phone (390px): the `h1` and the primary booking button are both visible in the first screen above the sticky bar; no illustration comes before the `h1` in the order of the page; the navigation fits in one row (or is compact); the header's own Book button is hidden on phone because the sticky bar already carries Book.
 8b. The first `<p>` in the document must be a body-text paragraph set in the body font (`tools/shoot.cjs` checks the fonts on the first `h1` and the first `p`). Use a `div` or `span` for small labels, not a `p`.
+8c. Contact numbers are placeholders only: `tel:+9198XXXXXXXX`, `https://wa.me/9198XXXXXXXX`, displayed as `+91 98XXX XXXXX`. Never write invented digits (they may be a real person's number).
+8d. Never put the `hidden` attribute in the markup of content that script later reveals (a tab panel, a stop, a stage): with JS off it would stay hidden. Show everything in the markup and let the script hide what it must. Content that only works with script (tab buttons, sliders) is hidden without script instead.
+8e. Do not add your own `<noscript><style>` block before applying the polish (the script writes into the page's last `<style>` and adds its own noscript fallback).
 9. Never use a real clinic, doctor, brand, template or website name, in any form, anywhere in the file.
 10. Last step: `node tools/apply-polish.cjs <file> --bg=<dark brand colour> --fg=<light colour> --accent=<primary button colour> --book=#contact`. Then `node tools/check.cjs <file>` until every line is PASS (fix the page, not the checker).
 11. Touch only your page file. Do not run git. Do not edit `tools/`, `index.html` or any other page.
@@ -62,6 +65,7 @@ You are building ONE demo page for NoCap Webservices, a design portfolio. The cl
 - [ ] `/tmp/claude-0/-home-user-nocap-webservices/d1c72f1a-16ac-5878-a63a-6bfcf078be45/scratchpad/leakscan.sh <file>` prints `leak scan clean`
 - [ ] Risky-claim grep prints nothing: `grep -inE "guarantee|\bcure[sd]?\b|best (dentist|clinic|doctor)|number one|#1|100%|\b[0-9]+ ?mg\b|dosage" <file>`
 - [ ] Screenshots viewed (1280 wide and 390 phone): `node tools/shoot.cjs <file> --out=<scratch dir>`
+- [ ] Placeholders only: `grep -noE "(tel:|wa\.me/)\+?[0-9X]+" <file>` shows only `+9198XXXXXXXX` and `9198XXXXXXXX`
 - [ ] The signature exercised once with Playwright (pointer, click or keyboard) and the "Observable" confirmed
 - [ ] JS-off read of the signature region (Playwright with `javaScriptEnabled: false`): its content is readable
 - [ ] No AI tells (labels, numbered markers, single-word accents, icon-box grids); layout visibly differs from the other pages in its batch; copy plain and specific
