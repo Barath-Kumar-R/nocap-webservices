@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron Women's Clinic · Porur</title>
+<meta name="description" content="Saffron Women's Clinic, a fictional friendly one-doctor women's clinic in Porur. Design portfolio piece, not a live business.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF6EE; --paper-2:#F4EADB; --peach:#F1DCC0; --sage:#DDE9D8; --cream:#FFF8EE;
+    --ink:#1E2A44; --ink-2:#4E5A70; --line:#D9C8AE; --field:#FFFDF8; --field-line:#AE9B7F;
+    --navy:#1F3566; --navy-deep:#1B2A52; --blue:#1C6BD9; --blue-tint:#DCE8FB; --squig:#F08A3E;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  [hidden]{display:none!important;}
+  html{scroll-behavior:smooth; scroll-padding-top:24px;}
+  body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:17px; line-height:1.6; background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Gabarito','Trebuchet MS',system-ui,sans-serif; font-weight:700; line-height:1.1; letter-spacing:-0.01em;}
+  p{font-size:17px;}
+  a{color:inherit;}
+  ul,ol{list-style:none;}
+  button,input,select{font:inherit; color:inherit;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 40px;}
+  section{padding:112px 0;}
+  h2{font-size:clamp(36px,4.2vw,54px); margin-top:0;}
+  .lead{font-size:19px; color:var(--ink-2); max-width:34em; margin-top:20px;}
+
+  /* Header: logo, four links, outlined Book (hidden on phone; the sticky bar carries Book there) */
+  .nav{padding:26px 0 0;}
+  .nav-inner{display:flex; justify-content:space-between; align-items:center; gap:12px 20px; flex-wrap:wrap;}
+  .logo{display:inline-flex; flex-direction:column; justify-content:center; min-height:44px; text-decoration:none; font-family:'Gabarito',system-ui,sans-serif; font-weight:800; font-size:24px; line-height:1.05;}
+  .logo span{font-family:'Be Vietnam Pro',system-ui,sans-serif; font-weight:500; font-size:14px; color:var(--ink-2);}
+  .nav-right{display:flex; align-items:center; gap:10px 22px; flex-wrap:wrap;}
+  .nav-links{display:flex; flex-wrap:wrap; gap:0 4px;}
+  .nav-links a{display:inline-flex; align-items:center; min-height:44px; padding:0 8px; font-size:16px; font-weight:500; text-decoration:none; color:var(--ink-2); border-bottom:2px solid transparent; transition:color .3s ease, border-color .3s ease;}
+  .nav-links a:hover{color:var(--ink); border-bottom-color:var(--blue);}
+  .btn-line{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border:2px solid var(--navy); border-radius:999px; font-size:16px; font-weight:700; color:var(--navy); text-decoration:none; transition:background-color .3s ease, color .3s ease;}
+  .btn-line:hover{background:var(--navy); color:var(--cream);}
+
+  /* Buttons */
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:0 32px; border:0; border-radius:999px; background:var(--navy); color:var(--cream); font-size:17px; font-weight:700; text-decoration:none; cursor:pointer; transition:background-color .3s ease;}
+  .btn:hover{background:#172B57;}
+  .quiet{display:inline-flex; align-items:center; min-height:44px; padding:0 4px; font-size:17px; font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--blue); text-decoration-thickness:2px; text-underline-offset:6px; background:none; border:0; cursor:pointer;}
+
+  /* Hero: centred headline, one orange squiggle under a three-word phrase, wide rounded illustration below */
+  .hero{padding:64px 0 96px; text-align:center;}
+  .place{display:inline-flex; align-items:center; min-height:36px; padding:0 14px; border-radius:999px; background:var(--blue-tint); color:var(--navy); font-size:15px; font-weight:600;}
+  .hero h1{font-size:clamp(42px,5.8vw,74px); line-height:1.04; margin:26px auto 0; max-width:13em; font-weight:800;}
+  .squig{position:relative; display:inline-block;}
+  .squig svg{position:absolute; left:-2%; bottom:-0.2em; width:104%; height:0.42em; overflow:visible;}
+  .hero .lede{margin:28px auto 0; font-size:19px; max-width:34em;}
+  .hero-actions{display:flex; justify-content:center; align-items:center; gap:14px 28px; flex-wrap:wrap; margin-top:36px;}
+  .hero-art{margin:64px auto 0; max-width:1040px; border-radius:44px; overflow:hidden; background:#F6E6CF;}
+  .hero-art svg{display:block; width:100%; height:auto;}
+  .hero-art figcaption{padding:16px 24px 20px; font-size:14px; color:var(--ink-2); text-align:left; background:var(--cream);}
+
+  /* About: asymmetric, text on the left, badge floating lower right */
+  .about{background:var(--paper);}
+  .about-grid{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:80px; align-items:start;}
+  .about-main p{margin-top:20px; max-width:32em; color:var(--ink);}
+  .about-main p:first-of-type{margin-top:0;}
+  .facts{margin-top:40px; border-top:1.5px solid var(--line);}
+  .facts div{display:grid; grid-template-columns:auto 1fr; gap:4px 24px; padding:18px 0; border-bottom:1px solid var(--line);}
+  .facts dt{font-size:15px; font-weight:600; color:var(--ink-2); min-width:9em;}
+  .facts dd{font-size:17px; font-weight:600;}
+  .about-side{position:relative; padding:72px 0 0 40px;}
+  .about-side::before{content:""; position:absolute; top:0; right:0; width:78%; height:82%; border-radius:200px 200px 40px 40px; background:var(--peach);}
+  .badge{position:relative; margin-left:auto; max-width:340px; padding:30px 32px; border-radius:32px; background:var(--cream); box-shadow:0 0 0 1.5px var(--blue) inset;}
+  .badge .score{font-family:'Gabarito',system-ui,sans-serif; font-weight:800; font-size:64px; line-height:1; color:var(--navy);}
+  .badge .score small{font-size:24px; font-weight:600; color:var(--ink-2); margin-left:4px;}
+  .stars{display:flex; gap:4px; margin-top:14px;}
+  .stars svg{width:22px; height:22px; fill:var(--blue);}
+  .badge p{font-size:16px; color:var(--ink-2); margin-top:12px;}
+  .about-note{position:relative; margin:40px 0 0 0; max-width:21em; font-family:'Gabarito',system-ui,sans-serif; font-size:24px; font-weight:600; line-height:1.3; color:var(--ink);}
+
+  /* Care: bento of six tiles, each with its own size and tint, no icons and no borders */
+  .care{background:var(--paper-2);}
+  .care-head{display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:48px; align-items:end; margin-bottom:56px;}
+  .care-head .lead{margin-top:0;}
+  .bento{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:20px;}
+  .tile{display:flex; flex-direction:column; gap:12px; padding:36px; border-radius:32px; background:var(--cream); min-height:230px;}
+  .tile h3{font-size:28px;}
+  .tile p{font-size:16px; color:var(--ink-2); max-width:34em;}
+  .tile .fee{margin-top:auto; padding-top:16px; font-family:'Gabarito',system-ui,sans-serif; font-weight:700; font-size:22px; color:var(--navy);}
+  .tile .fee span{display:block; font-family:'Be Vietnam Pro',system-ui,sans-serif; font-weight:500; font-size:15px; color:var(--ink-2); margin-top:2px;}
+  .t1{grid-column:span 7; background:var(--blue-tint);}
+  .t2{grid-column:span 5; background:var(--cream);}
+  .t3{grid-column:span 4; background:var(--peach);}
+  .t4{grid-column:span 8; background:var(--navy); color:var(--cream);}
+  .t4 p{color:#D7DEEE;}
+  .t4 .fee{color:var(--cream);}
+  .t4 .fee span{color:#D7DEEE;}
+  .t5{grid-column:span 5; background:var(--cream);}
+  .t6{grid-column:span 7; background:var(--sage);}
+
+  /* Questions: heading left, accordion offset to the right, native details so it works without script */
+  .questions{background:var(--paper);}
+  .q-grid{display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:80px; align-items:start;}
+  .q-side{position:sticky; top:40px;}
+  .qa{border-top:1.5px solid var(--line);}
+  .qa:last-child{border-bottom:1.5px solid var(--line);}
+  .qa summary{display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:64px; padding:16px 0; cursor:pointer; list-style:none; font-family:'Gabarito',system-ui,sans-serif; font-size:21px; font-weight:600; line-height:1.25;}
+  .qa summary::-webkit-details-marker{display:none;}
+  .qa summary::after{content:""; flex:none; width:14px; height:14px; border-right:2.5px solid var(--navy); border-bottom:2.5px solid var(--navy); transform:rotate(45deg) translate(-3px,-3px); transition:transform .3s ease;}
+  .qa[open] summary::after{transform:rotate(225deg) translate(-3px,-3px);}
+  .qa p{padding:0 0 26px; max-width:36em; color:var(--ink-2);}
+
+  /* Booking: the signature. Form on the left, a request card that updates as you fill it. */
+  .contact{background:var(--paper-2); padding-bottom:0;}
+  .fallback{display:grid; gap:14px; max-width:520px; margin-top:40px; padding:32px; border-radius:28px; background:var(--cream);}
+  .fallback p{color:var(--ink);}
+  .contact-link{display:flex; flex-direction:column; justify-content:center; min-height:60px; padding:12px 24px; border-radius:999px; background:var(--navy); color:var(--cream); text-decoration:none; font-size:18px; font-weight:700;}
+  .contact-link small{font-size:14px; font-weight:500; color:#D7DEEE;}
+  .contact-link.wa{background:var(--cream); color:var(--navy); box-shadow:0 0 0 2px var(--navy) inset;}
+  .contact-link.wa small{color:var(--ink-2);}
+  .booking{display:none; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:56px; align-items:start; margin-top:48px;}
+  .js .fallback{display:none;}
+  .js .booking{display:grid;}
+  .field{display:grid; gap:8px; margin-bottom:24px;}
+  .field label, .field > span.lbl{font-size:16px; font-weight:600; color:var(--ink);}
+  .field input, .field select{min-height:56px; padding:0 18px; border:1.5px solid var(--field-line); border-radius:16px; background:var(--field); font-size:17px; width:100%;}
+  .row2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 20px;}
+  .days{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px;}
+  .days button{min-height:56px; border:1.5px solid var(--field-line); border-radius:16px; background:var(--field); font-size:16px; font-weight:600; cursor:pointer; transition:background-color .3s ease, color .3s ease;}
+  .days button[aria-pressed="true"]{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .days button:hover{border-color:var(--blue);}
+  .book-main{min-width:0;}
+  .submit{margin-top:8px;}
+  .summary{position:sticky; top:32px; padding:36px; border-radius:32px; background:var(--cream);}
+  .summary-top{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;}
+  .summary h3{font-size:28px;}
+  .pill{display:inline-flex; align-items:center; min-height:34px; padding:0 14px; border-radius:999px; background:var(--blue); color:#fff; font-size:14px; font-weight:700;}
+  .summary dl{margin-top:24px; border-top:1.5px solid var(--line);}
+  .summary dl div{display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .summary dt{font-size:15px; color:var(--ink-2); flex:none;}
+  .summary dd{font-size:17px; font-weight:600; text-align:right; overflow-wrap:anywhere;}
+  .summary .fine{margin-top:22px; font-size:16px; color:var(--ink-2);}
+  .confirm{padding:36px; border-radius:32px; background:var(--cream); box-shadow:0 0 0 2px var(--blue) inset;}
+  .confirm h3{font-size:30px; margin-bottom:14px;}
+  .confirm p{color:var(--ink);}
+  .confirm .quiet{margin-top:18px;}
+
+  /* Visit: full-width navy band with the address, hours and the two links */
+  .visit{margin-top:104px; padding:88px 0 96px; background:var(--navy-deep); color:var(--cream);}
+  .visit-grid{display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:64px; align-items:start;}
+  .visit h2{color:var(--cream);}
+  .address{margin-top:24px; font-size:20px; font-style:normal; line-height:1.5;}
+  .hours{margin-top:36px; border-top:1px solid rgba(255,248,238,.3);}
+  .hours div{display:flex; justify-content:space-between; gap:20px; padding:16px 0; border-bottom:1px solid rgba(255,248,238,.3);}
+  .hours dt{font-size:17px;}
+  .hours dd{font-size:18px; font-weight:700;}
+  .visit-stack{display:grid; gap:14px;}
+  .visit-stack a{display:flex; flex-direction:column; justify-content:center; min-height:72px; padding:14px 26px; border:1.5px solid rgba(255,248,238,.5); border-radius:999px; color:var(--cream); text-decoration:none; font-size:19px; font-weight:700;}
+  .visit-stack a:hover{background:rgba(255,248,238,.1);}
+  .visit-stack a small{font-size:15px; font-weight:500; color:#D7DEEE;}
+  .visit-note{margin-top:28px; font-size:17px; color:#D7DEEE; max-width:30em;}
+  .visit a:focus-visible{outline-color:#9FC4FF;}
+
+  footer{padding:36px 0 44px; background:var(--paper); font-size:14px; color:var(--ink-2);}
+  footer .wrap{display:flex; justify-content:space-between; gap:10px 24px; flex-wrap:wrap;}
+
+  /* Tablet */
+  @media (max-width:980px){
+    section{padding:88px 0;}
+    .about-grid, .q-grid, .care-head, .booking, .visit-grid{grid-template-columns:minmax(0,1fr); gap:48px;}
+    .q-side{position:static;}
+    .summary{position:static;}
+    .tile{min-height:0;}
+    .t1, .t4{grid-column:span 12;}
+    .t2, .t3, .t5, .t6{grid-column:span 6;}
+    .about-side{padding-left:0;}
+    .about-side::before{width:100%;}
+  }
+  /* Phone */
+  @media (max-width:720px){
+    .nav{padding-top:18px;}
+    .nav-right{width:100%; justify-content:space-between;}
+    .nav-right .btn-line{display:none;}
+    .nav-links{gap:0 2px; width:100%; justify-content:space-between;}
+    .nav-links a{padding:0 6px; font-size:15px;}
+    .hero{padding:40px 0 72px;}
+    .hero h1{font-size:clamp(38px,11vw,50px);}
+    .hero .lede{font-size:18px;}
+    .hero-art{margin-top:48px; border-radius:28px;}
+    .hero-art figcaption{padding:14px 18px 16px;}
+    section{padding:72px 0;}
+    .row2{grid-template-columns:minmax(0,1fr); gap:0;}
+    .bento{gap:14px;}
+    .t2, .t3, .t5, .t6{grid-column:span 12;}
+    .tile{padding:28px 24px; border-radius:26px;}
+    .summary{padding:28px 22px;}
+    .confirm{padding:28px 22px;}
+    .fallback{padding:24px 20px;}
+    .facts div{grid-template-columns:minmax(0,1fr); gap:2px;}
+    .about-side{padding:56px 0 0;}
+    .badge{max-width:100%;}
+    .visit{margin-top:80px; padding:72px 0 80px;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 16px;}
+    .days{gap:6px;}
+    .summary dl div{flex-direction:row;}
+  }
+  @media (max-width:360px){
+    .btn{padding:0 24px;}
+    .nav-links a{padding:0 4px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .qa summary::after{transition:none;}
+  }
+/* nocap:polish v1 */
+:root{--nc-bg:#1B2A52;--nc-fg:#FFF8EE;--nc-accent:#1F3566;--nc-on-accent:#FFF8EE;--nc-radius:10px;--nc-bar-h:calc(65px + env(safe-area-inset-bottom,0px))}
+:focus-visible{outline:3px solid #111!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
+.nc-bar{display:none}
+@media (max-width:720px){
+  html{scroll-padding-bottom:var(--nc-bar-h)}
+  body{padding-bottom:var(--nc-bar-h)}
+  .nc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--nc-bg);border-top:1px solid rgba(128,128,128,.4);font-size:16px;font-weight:700;line-height:1.2}
+  .nc-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--nc-fg);border-radius:var(--nc-radius);color:var(--nc-fg);text-decoration:none}
+  .nc-bar a.nc-book{background:var(--nc-accent);border-color:var(--nc-accent);color:var(--nc-on-accent)}
+  .nc-bar svg{width:20px;height:20px;flex:none}
+  body .wa-float{bottom:calc(var(--nc-bar-h) + 14px)}
+  body:has(.wa-float){padding-bottom:calc(var(--nc-bar-h) + 72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  [class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+<noscript><style>[class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">Saffron<span>Women's Clinic, Porur</span></a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#care">Care</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#contact">Visit</a></li>
+      </ul>
+      <a class="btn-line" href="#contact">Book</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="place">Porur, Chennai</div>
+    <h1>Women's care, explained kindly <span class="squig">at every stage of life<svg viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 13 C 34 4, 58 17, 96 9 S 150 4, 188 11 S 262 16, 290 7 S 310 6, 316 9" fill="none" stroke="#F08A3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+    <p class="lede">Saffron Women's Clinic is a small, friendly practice run by one doctor. Dr. Sangeetha Pillai sees women for check-ups, pregnancy care, menopause and planned minor procedures.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#contact">Book a visit</a>
+      <a class="quiet" href="#care">See the care we offer</a>
+    </div>
+
+    <figure class="hero-art">
+      <svg viewBox="0 0 1000 460" role="img" aria-label="Dr. Pillai sits with a patient in a bright consulting room, with a clipboard, a wall calendar and a window.">
+        <rect width="1000" height="460" fill="#F6E6CF"/>
+        <path d="M396 300 V150 A104 104 0 0 1 604 150 V300 Z" fill="#DCE8FB" stroke="#E7C9A0" stroke-width="8"/>
+        <path d="M500 46 V300 M396 190 H604" stroke="#E7C9A0" stroke-width="6"/>
+        <rect x="92" y="96" width="128" height="150" rx="14" fill="#FFF8EE"/>
+        <rect x="92" y="96" width="128" height="40" rx="14" fill="#1C6BD9"/>
+        <rect x="92" y="120" width="128" height="16" fill="#1C6BD9"/>
+        <path d="M112 166 H200 M112 188 H200 M112 210 H200 M112 232 H176" stroke="#E7D7BF" stroke-width="8" stroke-linecap="round"/>
+        <path d="M126 382 H204 L194 436 H136 Z" fill="#C86B45"/>
+        <path d="M165 380 Q120 350 136 300 Q176 320 165 380 Z" fill="#5E8C5A"/>
+        <path d="M168 378 Q196 320 222 292 Q232 340 168 378 Z" fill="#6E9E68"/>
+        <path d="M160 380 Q150 330 118 316 Q108 360 160 380 Z" fill="#4F7D4F"/>
+        <rect y="382" width="1000" height="78" fill="#EBD3B0"/>
+        <line x1="0" y1="382" x2="1000" y2="382" stroke="#CDAE84" stroke-width="2"/>
+        <!-- doctor -->
+        <path d="M262 230 Q300 206 338 230 L356 384 L244 384 Z" fill="#1F3566"/>
+        <path d="M286 226 L300 262 L314 226 Z" fill="#FFF8EE"/>
+        <rect x="290" y="194" width="20" height="26" fill="#A8663F"/>
+        <circle cx="300" cy="166" r="36" fill="#B9774F"/>
+        <circle cx="300" cy="122" r="15" fill="#2A1F1A"/>
+        <path d="M266 162 Q268 128 300 128 Q332 128 334 162 Q320 140 300 142 Q280 140 266 162 Z" fill="#2A1F1A"/>
+        <circle cx="287" cy="170" r="3.5" fill="#2A1F1A"/>
+        <circle cx="313" cy="170" r="3.5" fill="#2A1F1A"/>
+        <path d="M290 182 Q300 190 310 182" fill="none" stroke="#2A1F1A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M286 230 Q280 282 300 292 Q320 282 314 230" fill="none" stroke="#1C6BD9" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="300" cy="300" r="8" fill="#1C6BD9"/>
+        <path d="M340 262 Q372 298 364 322" fill="none" stroke="#1F3566" stroke-width="22" stroke-linecap="round"/>
+        <rect x="344" y="296" width="60" height="78" rx="6" fill="#FFF8EE" stroke="#1E2A44" stroke-width="3" transform="rotate(-8 374 335)"/>
+        <path d="M356 318 H390 M356 334 H390 M356 350 H382" stroke="#AE9B7F" stroke-width="4" stroke-linecap="round" transform="rotate(-8 374 335)"/>
+        <rect x="252" y="382" width="36" height="12" rx="6" fill="#1E2A44"/>
+        <rect x="312" y="382" width="36" height="12" rx="6" fill="#1E2A44"/>
+        <!-- patient -->
+        <rect x="580" y="340" width="150" height="22" rx="11" fill="#B77B4E"/>
+        <rect x="596" y="362" width="10" height="20" fill="#8A5A3C"/>
+        <rect x="712" y="362" width="10" height="20" fill="#8A5A3C"/>
+        <path d="M610 250 Q650 228 690 250 L700 344 L600 344 Z" fill="#E9A23B"/>
+        <path d="M606 336 L712 336 L718 372 L600 372 Z" fill="#2E3B57"/>
+        <rect x="618" y="366" width="36" height="16" rx="7" fill="#2E3B57"/>
+        <rect x="664" y="366" width="36" height="16" rx="7" fill="#2E3B57"/>
+        <path d="M700 262 Q724 300 712 336" fill="none" stroke="#E9A23B" stroke-width="20" stroke-linecap="round"/>
+        <circle cx="712" cy="338" r="10" fill="#C98A5E"/>
+        <rect x="638" y="222" width="24" height="26" fill="#C98A5E"/>
+        <circle cx="650" cy="206" r="34" fill="#C98A5E"/>
+        <path d="M614 200 Q616 166 650 168 Q686 168 686 200 Q672 182 650 184 Q628 182 614 200 Z" fill="#1E1A17"/>
+        <path d="M684 190 Q706 212 694 244" fill="none" stroke="#1E1A17" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="639" cy="208" r="3" fill="#1E1A17"/>
+        <circle cx="661" cy="208" r="3" fill="#1E1A17"/>
+        <path d="M641 222 Q650 229 659 222" fill="none" stroke="#1E1A17" stroke-width="3" stroke-linecap="round"/>
+        <!-- speech bubble -->
+        <rect x="716" y="80" width="150" height="58" rx="29" fill="#FFF8EE"/>
+        <path d="M740 134 L728 156 L758 136 Z" fill="#FFF8EE"/>
+        <circle cx="751" cy="109" r="6" fill="#1C6BD9"/>
+        <circle cx="791" cy="109" r="6" fill="#1C6BD9"/>
+        <circle cx="831" cy="109" r="6" fill="#1C6BD9"/>
+        <!-- side table with plant -->
+        <path d="M830 340 L838 298 H878 L886 340 Z" fill="#D9704A"/>
+        <ellipse cx="842" cy="284" rx="22" ry="12" transform="rotate(-24 842 284)" fill="#5E8C5A"/>
+        <ellipse cx="868" cy="276" rx="22" ry="12" transform="rotate(20 868 276)" fill="#6E9E68"/>
+        <rect x="800" y="340" width="120" height="14" rx="6" fill="#B77B4E"/>
+      </svg>
+      <figcaption>Dr. Pillai and a patient in the consulting room. An illustration for this portfolio piece.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-main">
+      <h2>About me</h2>
+      <p>I am Dr. Sangeetha Pillai. I have looked after women in Porur for fourteen years, and I still run every visit myself, from the first phone call to the follow-up.</p>
+      <p>A visit with me is unhurried. You can ask me to explain anything twice, and you can bring a companion into the room if that helps you.</p>
+      <dl class="facts">
+        <div><dt>Training</dt><dd>Obstetrics and gynaecology</dd></div>
+        <div><dt>In Porur</dt><dd>Fourteen years</dd></div>
+        <div><dt>Languages</dt><dd>English, Tamil and Telugu</dd></div>
+      </dl>
+    </div>
+    <div class="about-side">
+      <div class="badge" aria-label="Average rating 4.7 from 138 patient reviews">
+        <div class="score">4.7<small>/ 5</small></div>
+        <div class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+        </div>
+        <p>Average from 138 patient reviews</p>
+      </div>
+      <p class="about-note">Every visit starts with a plain explanation of what we will do.</p>
+    </div>
+  </div>
+</section>
+
+<section class="care" id="care">
+  <div class="wrap">
+    <div class="care-head">
+      <h2>Care we offer</h2>
+      <p class="lead">Each service has a typical length and a typical fee. Dr. Pillai confirms the details at your visit before anything begins.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t1">
+        <h3>Check-ups</h3>
+        <p>Routine visits for women of any age. We review your history, talk through what has changed and agree a plan you can follow.</p>
+        <div class="fee">Rs 600<span>Consultation, typically 30 minutes</span></div>
+      </article>
+      <article class="tile t2">
+        <h3>Fertility advice</h3>
+        <p>A first conversation about cycles, timing and the tests that are usually discussed. Typically 45 minutes.</p>
+        <div class="fee">Confirmed at booking<span>Fee agreed before the visit</span></div>
+      </article>
+      <article class="tile t3">
+        <h3>Menopause care</h3>
+        <p>Visits to talk through symptoms, sleep, mood and the options open to you.</p>
+        <div class="fee">Typically 30 minutes</div>
+      </article>
+      <article class="tile t4">
+        <h3>Pregnancy care</h3>
+        <p>Visits through each stage of pregnancy, with an ultrasound scan when one is needed. We explain each scan before it starts.</p>
+        <div class="fee">Rs 900<span>Ultrasound scan</span></div>
+      </article>
+      <article class="tile t5">
+        <h3>Minor procedures</h3>
+        <p>Small in-clinic procedures, explained step by step before we begin. Dr. Pillai confirms the details first.</p>
+        <div class="fee">Confirmed at booking</div>
+      </article>
+      <article class="tile t6">
+        <h3>PCOS and endometriosis</h3>
+        <p>Longer review visits with time to talk through symptoms, tests and what to try next. Typically 45 minutes.</p>
+        <div class="fee">Confirmed at booking<span>Review visits are planned together</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap q-grid">
+    <div class="q-side">
+      <h2>Questions people ask us</h2>
+      <p class="lead">Short answers to what we hear most. If yours is not here, call or message us.</p>
+    </div>
+    <div>
+      <details class="qa">
+        <summary>Do I need a referral?</summary>
+        <p>No. You can book a visit directly. If you already have reports from another doctor, bring them along.</p>
+      </details>
+      <details class="qa">
+        <summary>What happens at a first visit?</summary>
+        <p>We start with your history and what brought you in. A first visit is typically 30 minutes, and nothing is done unless you agree to it.</p>
+      </details>
+      <details class="qa">
+        <summary>What does a visit cost?</summary>
+        <p>A consultation is Rs 600 and an ultrasound scan is Rs 900. Other services have a fee that we confirm when you book.</p>
+      </details>
+      <details class="qa">
+        <summary>Can someone come with me?</summary>
+        <p>Yes. Tell us when you book, and we will plan the room so that your companion can sit with you.</p>
+      </details>
+      <details class="qa">
+        <summary>What if I am running late?</summary>
+        <p>Message us on WhatsApp or call the clinic. We hold your slot for ten minutes, then offer it to the next person.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-signature="request-summary">
+  <div class="wrap">
+    <h2>Book a visit</h2>
+    <p class="lead">Fill in what you can. Your request is summarised beside the form as you type. This demo sends nothing.</p>
+
+    <div class="fallback">
+      <p>Booking here needs a little script. You can still book in two ways:</p>
+      <a class="contact-link" href="tel:+9198XXXXXXXX">Call the clinic<small>+91 98XXX XXXXX</small></a>
+      <a class="contact-link wa" href="https://wa.me/9198XXXXXXXX">Message on WhatsApp<small>Replies during clinic hours</small></a>
+    </div>
+
+    <div class="booking">
+      <div class="book-main">
+        <form id="req" autocomplete="on">
+          <div class="row2">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone number</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-treat">Treatment</label>
+            <select id="f-treat" name="treatment">
+              <option value="Consultation" data-fee="600">Check-up consultation</option>
+              <option value="Fertility advice">Fertility advice</option>
+              <option value="Menopause care">Menopause care</option>
+              <option value="Pregnancy care" data-fee="900">Pregnancy ultrasound scan</option>
+              <option value="Minor procedure">Minor procedure</option>
+              <option value="PCOS or endometriosis review">PCOS or endometriosis review</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="lbl" id="day-lbl">Preferred day</span>
+            <div class="days" role="group" aria-labelledby="day-lbl">
+              <button type="button" aria-pressed="false" data-day="Monday">Mon</button>
+              <button type="button" aria-pressed="false" data-day="Tuesday">Tue</button>
+              <button type="button" aria-pressed="false" data-day="Wednesday">Wed</button>
+              <button type="button" aria-pressed="false" data-day="Thursday">Thu</button>
+              <button type="button" aria-pressed="false" data-day="Friday">Fri</button>
+              <button type="button" aria-pressed="false" data-day="Saturday">Sat</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-time">Preferred time</label>
+            <select id="f-time" name="time">
+              <option>Any time, 9 to 5</option>
+              <option>9:00 am</option>
+              <option>10:00 am</option>
+              <option>11:00 am</option>
+              <option>12:00 pm</option>
+              <option>2:00 pm</option>
+              <option>3:00 pm</option>
+              <option>4:00 pm</option>
+            </select>
+          </div>
+          <button class="btn submit" type="submit">Send request</button>
+        </form>
+
+        <div class="confirm" id="confirm" tabindex="-1" role="status" hidden>
+          <h3>Request noted</h3>
+          <p id="confirm-text"></p>
+          <button class="quiet" type="button" id="edit">Change the request</button>
+        </div>
+      </div>
+
+      <aside class="summary" aria-label="Your request">
+        <div class="summary-top">
+          <h3>Your request</h3>
+          <span class="pill">Live summary</span>
+        </div>
+        <dl>
+          <div><dt>Name</dt><dd id="s-name">Not given yet</dd></div>
+          <div><dt>Phone</dt><dd id="s-phone">Not given yet</dd></div>
+          <div><dt>Treatment</dt><dd id="s-treat">Check-up consultation</dd></div>
+          <div><dt>Day</dt><dd id="s-day">Choose a day</dd></div>
+          <div><dt>Time</dt><dd id="s-time">Any time, 9 to 5</dd></div>
+          <div><dt>Fee</dt><dd id="s-fee">Rs 600</dd></div>
+        </dl>
+        <p class="fine">We confirm the day and time by phone or WhatsApp. Mon to Sat, 9 to 5.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <h2>Visit us in Porur</h2>
+        <address class="address">3/21 Gardenia Street, Porur, Chennai 600116</address>
+        <dl class="hours">
+          <div><dt>Monday to Saturday</dt><dd>9 to 5</dd></div>
+          <div><dt>Sunday</dt><dd>Closed</dd></div>
+        </dl>
+        <p class="visit-note">Please arrive five minutes early. Dr. Pillai confirms the details of each service when you arrive.</p>
+      </div>
+      <div class="visit-stack">
+        <a href="tel:+9198XXXXXXXX">Call the clinic<small>+91 98XXX XXXXX</small></a>
+        <a href="https://wa.me/9198XXXXXXXX">Message on WhatsApp<small>Replies during clinic hours</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Saffron Women's Clinic is a fictional clinic in Porur.</span>
+    <span>Design portfolio piece, not a live business.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('req');
+  if (!form) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var name = $('f-name'), phone = $('f-phone'), treat = $('f-treat'), time = $('f-time');
+  var days = [].slice.call(form.querySelectorAll('.days button'));
+  var confirmBox = $('confirm'), confirmText = $('confirm-text');
+  var chosenDay = '';
+
+  function clean(v, empty) { return v && v.trim() ? v.trim() : empty; }
+
+  function update() {
+    var opt = treat.options[treat.selectedIndex];
+    var fee = opt.getAttribute('data-fee');
+    $('s-name').textContent = clean(name.value, 'Not given yet');
+    $('s-phone').textContent = clean(phone.value, 'Not given yet');
+    $('s-treat').textContent = opt.text;
+    $('s-day').textContent = chosenDay || 'Choose a day';
+    $('s-time').textContent = time.options[time.selectedIndex].text;
+    $('s-fee').textContent = fee ? 'Rs ' + fee : 'Confirmed at booking';
+  }
+
+  days.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chosenDay = btn.getAttribute('data-day');
+      days.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      update();
+    });
+  });
+
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var who = clean(name.value, 'there');
+    confirmText.textContent = 'Thank you, ' + who + '. We have noted a ' + treat.options[treat.selectedIndex].text.toLowerCase()
+      + ' visit on ' + (chosenDay || 'a day to agree') + ', ' + time.options[time.selectedIndex].text.toLowerCase()
+      + '. In a clinic, we would call ' + clean(phone.value, 'the number you gave') + ' to confirm. Nothing has been sent from this demo.';
+    form.hidden = true;
+    confirmBox.hidden = false;
+    confirmBox.focus();
+  });
+
+  $('edit').addEventListener('click', function () {
+    confirmBox.hidden = true;
+    form.hidden = false;
+    name.focus();
+  });
+
+  update();
+})();
+</script>
+<div class="nc-bar" role="group" aria-label="Call or book">
+  <a class="nc-call" href="tel:+9198XXXXXXXX"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call</a>
+  <a class="nc-book" href="#contact">Book</a>
+</div>
+<script>
+/* nocap:polish v1 */
+(function () {
+  var bar = document.querySelector('.nc-bar');
+  if (!bar) return;
+  // Match page padding and the WhatsApp float to the bar's real height (larger text sizes, safe areas).
+  function fit() {
+    if (bar.offsetHeight) document.documentElement.style.setProperty('--nc-bar-h', bar.offsetHeight + 'px');
+  }
+  fit();
+  addEventListener('resize', fit);
+  // Without IntersectionObserver the demo's own scroll reveal never fires; show everything instead.
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
