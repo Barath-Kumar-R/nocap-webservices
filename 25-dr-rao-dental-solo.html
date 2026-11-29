@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Rao's Dental Clinic · Tambaram</title>
+<meta name="description" content="Dr. Rao's Dental Clinic, a fictional one-dentist practice in Tambaram. Design portfolio piece, not a live business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<script>
+  // Lets the stylesheet hide the price estimator when scripts do not run; the full price table stays.
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  :root{
+    --page:#EDF2F4; --panel:#F7FAFB; --white:#FFFFFF;
+    --ink:#14262C; --text:#3A4C54; --teal:#155A63; --teal-ink:#0E2A31;
+    --sand:#D8B98C; --line:#C4D2D8; --on-dark:#DCE6EA; --dim-dark:#A9C7CD;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:24px;}
+  body{font-family:'Literata',Georgia,'Times New Roman',serif; font-size:17px; line-height:1.7; color:var(--text); background:var(--page); -webkit-font-smoothing:antialiased;}
+  .ui, nav, h1, h2, h3, .logo, .btn, .tel, .kicker, .eyebrow, .opt, legend, summary, th, caption, figcaption,
+  .readout-label, .readout-range, .step-n, .sign, dl, dt, dd, .foot{font-family:'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;}
+  a{color:inherit;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 40px;}
+
+  h1{font-size:clamp(40px,5.4vw,66px); line-height:1.05; font-weight:700; letter-spacing:-0.025em; color:var(--ink);}
+  h2{font-size:clamp(30px,3.6vw,46px); line-height:1.15; font-weight:600; letter-spacing:-0.018em; color:var(--ink); max-width:620px; text-wrap:balance;}
+  h3{font-size:21px; line-height:1.3; font-weight:600; color:var(--ink);}
+  p{text-wrap:pretty;}
+
+  /* Shared pieces */
+  .kicker{font-size:14px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:18px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 28px; background:var(--teal); color:var(--white); border:2px solid var(--teal); border-radius:6px; font-size:17px; font-weight:600; letter-spacing:0.01em; text-decoration:none; cursor:pointer;}
+  .btn:hover{background:var(--teal-ink); border-color:var(--teal-ink);}
+  .btn-line{background:transparent; color:var(--teal-ink); border-color:var(--teal-ink);}
+  .btn-line:hover{background:var(--teal-ink); color:var(--white);}
+  .btn-light{background:var(--white); color:var(--teal-ink); border-color:var(--white);}
+  .btn-light:hover{background:var(--sand); border-color:var(--sand); color:var(--teal-ink);}
+  .tel{display:inline-flex; align-items:center; min-height:52px; padding:0 4px; font-size:18px; font-weight:600; color:var(--ink); text-decoration-line:underline; text-decoration-thickness:1.5px; text-underline-offset:6px;}
+
+  /* Navigation */
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:80px;}
+  .logo{display:inline-flex; align-items:center; min-height:44px; font-size:18px; font-weight:700; color:var(--ink); text-decoration:none; letter-spacing:-0.01em;}
+  .nav-links{display:flex; gap:4px;}
+  .nav-links a{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; font-weight:500; color:var(--text); text-decoration:none; border-bottom:2px solid transparent;}
+  .nav-links a:hover{color:var(--ink); border-bottom-color:var(--sand);}
+  nav .btn{min-height:46px; padding:0 22px; font-size:16px;}
+
+  /* Hero: split, copy left, portrait right */
+  .hero{padding:56px 0 120px;}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr); gap:56px; align-items:center;}
+  .eyebrow{display:flex; align-items:center; gap:10px; font-size:15px; font-weight:600; letter-spacing:0.03em; color:var(--teal); margin-bottom:26px;}
+  .eyebrow::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--sand); flex:none;}
+  .lede{margin-top:26px; font-size:19px; line-height:1.65; max-width:540px; color:var(--text);}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:18px 28px; align-items:center; margin-top:40px;}
+  .portrait{margin:0; justify-self:end; width:100%; max-width:400px;}
+  .portrait svg{display:block; width:100%; height:auto;}
+  .portrait figcaption{margin-top:14px; padding-top:12px; border-top:2px solid var(--sand); font-size:15px; color:var(--text);}
+
+  /* About: offset heading, body starts at column six */
+  .about{padding:112px 0 104px;}
+  .about .wrap{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px;}
+  .about-head{grid-column:1/8;}
+  .about-body{grid-column:6/12; margin-top:44px;}
+  .about-body p{font-size:18px; line-height:1.75;}
+  .about-body p + p{margin-top:20px;}
+  .sign{margin-top:36px; font-size:20px; font-weight:600; color:var(--ink);}
+  .sign span{display:block; margin-top:4px; font-size:15px; font-weight:400; color:var(--text);}
+
+  /* Treatments: a 2x2 grid with ruled cells, the right column dropped down */
+  .treat{background:var(--panel); padding:104px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .tx-grid{margin-top:56px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line); border-left:1px solid var(--line);}
+  .tx{padding:36px 36px 40px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .tx:nth-child(even){padding-top:72px;}
+  .tx svg{display:block; width:44px; height:44px; margin-bottom:22px; fill:none; stroke:var(--teal); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
+  .tx p{margin-top:12px; font-size:17px; max-width:420px;}
+
+  /* Your visit: three steps on a staircase */
+  .visit{padding:112px 0 104px;}
+  .visit .wrap{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:56px; align-items:start;}
+  .steps{list-style:none; border-top:2px solid var(--ink);}
+  .steps li{display:grid; grid-template-columns:72px minmax(0,1fr); column-gap:20px; padding:30px 0 32px; border-bottom:1px solid var(--line);}
+  .step-n{font-size:40px; font-weight:700; line-height:1; color:var(--teal);}
+  .steps h3{margin-bottom:8px;}
+  .steps p{font-size:17px; max-width:460px;}
+  .visit-note{margin-top:26px; font-size:16px; max-width:520px;}
+
+  /* Prices: estimator beside the full table */
+  .prices{padding:104px 0 112px;}
+  .price-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; margin-top:56px; align-items:start;}
+  .est{background:var(--panel); border:1px solid var(--line); padding:32px;}
+  fieldset{border:0; min-width:0;}
+  legend{font-size:16px; font-weight:600; color:var(--ink); margin-bottom:18px; padding:0;}
+  .opts{display:grid; gap:10px;}
+  .opt{display:flex; align-items:center; gap:14px; min-height:52px; padding:10px 18px; background:var(--white); border:1.5px solid var(--line); font-size:17px; font-weight:500; color:var(--ink); cursor:pointer;}
+  .opt input{width:22px; height:22px; margin:0; flex:none; accent-color:var(--teal); cursor:pointer;}
+  .opt:has(input:checked){border-color:var(--teal); box-shadow:inset 5px 0 0 var(--teal);}
+  .readout{margin-top:30px; padding-top:24px; border-top:2px solid var(--sand);}
+  .readout-label{font-size:14px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal);}
+  .readout-range{margin-top:8px; font-size:clamp(30px,3.4vw,40px); font-weight:700; line-height:1.2; color:var(--ink);}
+  .readout-note{margin-top:8px; font-size:17px;}
+  html:not(.js) .est{display:none;}
+
+  .ptable-wrap{background:var(--white); border:1px solid var(--line);}
+  .ptable{width:100%; border-collapse:collapse;}
+  .ptable caption{caption-side:top; text-align:left; padding:18px 20px; font-size:16px; font-weight:600; color:var(--ink); border-bottom:1px solid var(--line);}
+  .ptable th, .ptable td{padding:16px 20px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);}
+  .ptable th{font-size:14px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text);}
+  .ptable td{font-size:17px; color:var(--ink);}
+  .ptable th:last-child, .ptable td:last-child{text-align:right; font-variant-numeric:tabular-nums;}
+  .price-note{margin-top:18px; font-size:16px; max-width:520px;}
+
+  /* Questions: heading in a left column, details list on the right */
+  .questions{padding:112px 0 104px; background:var(--panel); border-top:1px solid var(--line);}
+  .q-grid{display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr); gap:56px; align-items:start;}
+  .qa{border-top:1px solid var(--line);}
+  .qa:last-child{border-bottom:1px solid var(--line);}
+  .qa summary{list-style:none; display:flex; justify-content:space-between; align-items:center; gap:20px; min-height:60px; padding:16px 0; font-size:19px; font-weight:600; color:var(--ink); cursor:pointer;}
+  .qa summary::-webkit-details-marker{display:none;}
+  .qa summary::after{content:"+"; flex:none; font-size:28px; line-height:1; font-weight:400; color:var(--teal); transition:transform 0.2s ease;}
+  .qa[open] summary::after{transform:rotate(45deg);}
+  .qa p{padding:0 0 24px; max-width:600px;}
+
+  /* Contact band */
+  .band{background:var(--teal-ink); color:var(--on-dark); padding:104px 0 112px; border-top:6px solid var(--sand);}
+  .band h2{color:var(--white);}
+  .band-grid{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr); gap:56px; margin-top:48px; align-items:start;}
+  .facts{border-top:1px solid rgba(220,230,234,0.25);}
+  .facts div{display:grid; grid-template-columns:120px minmax(0,1fr); gap:16px; padding:18px 0; border-bottom:1px solid rgba(220,230,234,0.25);}
+  dt{font-size:14px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--dim-dark);}
+  dd{font-size:17px; color:var(--white);}
+  .band-actions{display:grid; gap:14px; align-content:start;}
+  .band-actions .btn{width:100%;}
+  .band .kicker{color:var(--dim-dark);}
+  .btn-ghost{background:transparent; color:var(--white); border-color:var(--on-dark);}
+  .btn-ghost:hover{background:var(--on-dark); color:var(--teal-ink);}
+
+  footer{padding:36px 0 44px; background:var(--teal-ink); border-top:1px solid rgba(220,230,234,0.2);}
+  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; font-size:14px; color:var(--dim-dark);}
+
+  /* Tablet and below */
+  @media (max-width:900px){
+    .hero-grid, .price-grid, .q-grid, .band-grid, .visit .wrap{grid-template-columns:minmax(0,1fr);}
+    .about-head, .about-body{grid-column:1/-1;}
+    .tx-grid{grid-template-columns:minmax(0,1fr);}
+    .tx:nth-child(even){padding-top:36px;}
+    .portrait{justify-self:start;}
+    .visit .wrap{gap:36px;}
+  }
+
+  /* Phone: one column, the portrait leads, the call and book bar comes from the polish block */
+  @media (max-width:720px){
+    .wrap{padding:0 20px;}
+    .nav-links{display:none;}
+    nav .wrap{min-height:72px;}
+    .hero{padding:24px 0 72px;}
+    .portrait{max-width:270px; justify-self:end;}
+    .portrait svg{height:auto;}
+    h1{font-size:40px;}
+    .hero-grid{gap:28px;}
+    .hero-actions{margin-top:30px;}
+    .hero-actions .btn{width:100%;}
+    .hero-actions .tel{width:100%; justify-content:center;}
+    .about, .visit, .questions, .prices{padding:76px 0;}
+    .treat{padding:76px 0;}
+    .band{padding:76px 0 84px;}
+    .steps li{padding-left:0 !important; grid-template-columns:56px minmax(0,1fr);}
+    .step-n{font-size:34px;}
+    .tx{padding:28px 0;}
+    .tx-grid{border-left:0;}
+    .tx{border-left:0; padding-left:0;}
+    .est{padding:24px 20px;}
+    .ptable th, .ptable td{padding:14px 14px;}
+    .ptable caption{padding:16px 14px;}
+    .qa summary{font-size:18px;}
+    .band-actions{gap:12px;}
+    .facts div{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (min-width:901px){
+    .steps li:nth-child(2){padding-left:44px;}
+    .steps li:nth-child(3){padding-left:88px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .qa summary::after{transition:none;}
+  }
+/* nocap:polish v1 */
+:root{--nc-bg:#0E2A31;--nc-fg:#EDF2F4;--nc-accent:#155A63;--nc-on-accent:#EDF2F4;--nc-radius:10px;--nc-bar-h:calc(65px + env(safe-area-inset-bottom,0px))}
+:focus-visible{outline:3px solid #111!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
+.nc-bar{display:none}
+@media (max-width:720px){
+  html{scroll-padding-bottom:var(--nc-bar-h)}
+  body{padding-bottom:var(--nc-bar-h)}
+  .nc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--nc-bg);border-top:1px solid rgba(128,128,128,.4);font-size:16px;font-weight:700;line-height:1.2}
+  .nc-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--nc-fg);border-radius:var(--nc-radius);color:var(--nc-fg);text-decoration:none}
+  .nc-bar a.nc-book{background:var(--nc-accent);border-color:var(--nc-accent);color:var(--nc-on-accent)}
+  .nc-bar svg{width:20px;height:20px;flex:none}
+  body .wa-float{bottom:calc(var(--nc-bar-h) + 14px)}
+  body:has(.wa-float){padding-bottom:calc(var(--nc-bar-h) + 72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  [class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+<noscript><style>[class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript>
+</head>
+<body id="top">
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Dr. Rao's Dental Clinic</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#prices">Prices</a>
+      <a href="#questions">Questions</a>
+    </div>
+    <a class="btn btn-line" href="#contact">Book</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Solo practice · Tambaram, Chennai</div>
+      <h1>Dental care from one dentist, in Tambaram.</h1>
+      <p class="lede">The doctor who examines you is the doctor who treats you. Book a visit below, or call the clinic and ask for a time.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Book a visit</a>
+        <a class="tel" href="tel:+9198XXXXXXXX">Call +91 98XXX XXXXX</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <svg viewBox="0 0 400 480" role="img" aria-label="Abstract portrait of a dentist: a dark figure in a teal coat in front of a sand-coloured arch">
+        <rect width="400" height="480" fill="#DDE6EA"/>
+        <path d="M74 480 V208 A126 126 0 0 1 326 208 V480 Z" fill="#D8B98C"/>
+        <path d="M92 480 C92 372 136 312 200 312 C264 312 308 372 308 480 Z" fill="#155A63"/>
+        <circle cx="200" cy="208" r="60" fill="#14262C"/>
+        <path d="M162 318 L200 362 L238 318" fill="none" stroke="#EDF2F4" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M176 326 C168 392 232 392 224 326" fill="none" stroke="#EDF2F4" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="200" cy="404" r="11" fill="#EDF2F4"/>
+        <circle cx="330" cy="92" r="20" fill="#14262C"/>
+        <rect x="36" y="420" width="64" height="8" fill="#14262C"/>
+      </svg>
+      <figcaption>Dr. Arvind Rao, BDS</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-head">
+      <h2>I'm Dr. Arvind, and I work alone by choice.</h2>
+    </div>
+    <div class="about-body">
+      <p>I trained in general dentistry and spent several years in a larger group before I opened this clinic. A smaller room suited me better. I like to know each patient's history, and I like the same person to see a treatment through, from the first exam to the last check.</p>
+      <p>There is one chair, one assistant and no rush between patients. If a visit needs more time than we planned, we say so before you sit down.</p>
+      <p class="sign">Arvind Rao, BDS<span>Dentist and owner, Dr. Rao's Dental Clinic</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="treat" id="treatments">
+  <div class="wrap">
+    <h2>Four common treatments, explained before you sit down.</h2>
+    <div class="tx-grid">
+      <article class="tx">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16"/><path d="M22 14 V30 M14 22 H30"/></svg>
+        <h3>Check-up and X-ray</h3>
+        <p>A look at your teeth and gums, with an X-ray when it helps. Typically one visit. Dr. Rao confirms the details at your exam.</p>
+      </article>
+      <article class="tx">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 34 L34 10 M16 38 L38 16 M6 28 L28 6"/></svg>
+        <h3>Scaling</h3>
+        <p>Removing tartar above and just below the gum line, then a polish. Typically one visit, with a short review of how you brush.</p>
+      </article>
+      <article class="tx">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="8" width="28" height="28" rx="4"/><circle cx="22" cy="22" r="6"/></svg>
+        <h3>Fillings</h3>
+        <p>Tooth-coloured fillings, matched to your shade. A small filling is typically one visit. Larger ones may need a second.</p>
+      </article>
+      <article class="tx">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 8 C8 8 8 20 14 26 L14 36 M30 8 C36 8 36 20 30 26 L30 36 M14 26 C18 30 26 30 30 26"/></svg>
+        <h3>Root canal</h3>
+        <p>Treatment inside a tooth that is infected or badly damaged. Often one or two visits. A crown is planned separately.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div>
+      <h2>Your visit, in three steps.</h2>
+      <p class="visit-note">Each step is typical. Dr. Rao confirms the details at your exam.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-n">1</span>
+        <div>
+          <h3>Tell us what brings you in</h3>
+          <p>Call, or message us on WhatsApp. We find the earliest slot that suits you.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <div>
+          <h3>Exam and a plan</h3>
+          <p>Dr. Rao examines you, explains what is found and gives you a written plan. You decide what goes ahead.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <div>
+          <h3>Treatment, at your pace</h3>
+          <p>Treatment starts only when you agree to it. Breaks are normal, and you can ask to stop at any point.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <h2>Prices in rupees, as typical ranges.</h2>
+    <div class="price-grid">
+      <div class="est" data-signature="cost-estimator">
+        <fieldset>
+          <legend>Choose a treatment to see its range</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="treatment" value="checkup" checked> Check-up</label>
+            <label class="opt"><input type="radio" name="treatment" value="scaling"> Scaling</label>
+            <label class="opt"><input type="radio" name="treatment" value="filling"> Filling</label>
+            <label class="opt"><input type="radio" name="treatment" value="rootcanal"> Root canal</label>
+            <label class="opt"><input type="radio" name="treatment" value="crown"> Crown</label>
+            <label class="opt"><input type="radio" name="treatment" value="whitening"> Whitening</label>
+          </div>
+        </fieldset>
+        <div class="readout" aria-live="polite">
+          <p class="readout-label">Typical range</p>
+          <p class="readout-range">Rs 500 to 800</p>
+          <p class="readout-note">Confirmed after your exam.</p>
+        </div>
+      </div>
+      <div>
+        <div class="ptable-wrap">
+          <table class="ptable">
+            <caption>Full price list, all treatments</caption>
+            <thead>
+              <tr><th scope="col">Treatment</th><th scope="col">Range, Rs</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Check-up</td><td>Rs 500 to 800</td></tr>
+              <tr><td>Scaling</td><td>Rs 1,000 to 1,500</td></tr>
+              <tr><td>Filling</td><td>Rs 1,200 to 2,500</td></tr>
+              <tr><td>Root canal</td><td>Rs 4,500 to 8,000</td></tr>
+              <tr><td>Crown</td><td>Rs 5,000 to 9,000</td></tr>
+              <tr><td>Whitening</td><td>Rs 5,000 to 7,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="price-note">Ranges are typical for each treatment. Dr. Rao confirms the details, and your final cost, after your exam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap q-grid">
+    <div>
+      <h2>Questions before a first visit.</h2>
+    </div>
+    <div>
+      <details class="qa">
+        <summary>Do I need to book ahead?</summary>
+        <p>For most visits, yes. Walk-ins are seen when a chair is free, but a booked slot is kept for you.</p>
+      </details>
+      <details class="qa">
+        <summary>Do you see children?</summary>
+        <p>Yes, from the first tooth. A parent usually sits in for the first visit.</p>
+      </details>
+      <details class="qa">
+        <summary>What if I have a toothache?</summary>
+        <p>Call or message us and we will find the earliest slot we can. Dr. Rao decides on any care after an exam, not over the phone.</p>
+      </details>
+      <details class="qa">
+        <summary>Are your prices fixed?</summary>
+        <p>They are typical ranges. The exam sets the plan, and we tell you the cost before any treatment starts.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2>Visit us in Tambaram.</h2>
+    <div class="band-grid">
+      <dl class="facts">
+        <div><dt>Locality</dt><dd>Tambaram, Chennai</dd></div>
+        <div><dt>Address</dt><dd>14, Selvam Nagar Main Road, Tambaram, Chennai 600045</dd></div>
+        <div><dt>Hours</dt><dd>Mon to Sat, 9 to 7. Closed on Sundays.</dd></div>
+        <div><dt>Phone</dt><dd>+91 98XXX XXXXX</dd></div>
+      </dl>
+      <div class="band-actions">
+        <a class="btn btn-light" href="tel:+9198XXXXXXXX">Call the clinic</a>
+        <a class="btn btn-ghost" href="https://wa.me/9198XXXXXXXX">Message on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Dr. Rao's Dental Clinic, Tambaram.</span>
+    <span>Fictional clinic · Design portfolio piece, not a live business</span>
+  </div>
+</footer>
+
+<script>
+  // cost-estimator: choosing a treatment (click, tap, or the arrow keys inside the group) swaps the range text.
+  (function(){
+    var root = document.querySelector('[data-signature="cost-estimator"]');
+    if(!root) return;
+    var range = root.querySelector('.readout-range');
+    var inputs = root.querySelectorAll('input[name="treatment"]');
+    var RANGES = {
+      checkup: 'Rs 500 to 800',
+      scaling: 'Rs 1,000 to 1,500',
+      filling: 'Rs 1,200 to 2,500',
+      rootcanal: 'Rs 4,500 to 8,000',
+      crown: 'Rs 5,000 to 9,000',
+      whitening: 'Rs 5,000 to 7,000'
+    };
+    function update(){
+      for(var i = 0; i < inputs.length; i++){
+        if(inputs[i].checked){ range.textContent = RANGES[inputs[i].value]; }
+      }
+    }
+    root.addEventListener('change', update);
+    update();
+  })();
+</script>
+<div class="nc-bar" role="group" aria-label="Call or book">
+  <a class="nc-call" href="tel:+9198XXXXXXXX"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call</a>
+  <a class="nc-book" href="#contact">Book</a>
+</div>
+<script>
+/* nocap:polish v1 */
+(function () {
+  var bar = document.querySelector('.nc-bar');
+  if (!bar) return;
+  // Match page padding and the WhatsApp float to the bar's real height (larger text sizes, safe areas).
+  function fit() {
+    if (bar.offsetHeight) document.documentElement.style.setProperty('--nc-bar-h', bar.offsetHeight + 'px');
+  }
+  fit();
+  addEventListener('resize', fit);
+  // Without IntersectionObserver the demo's own scroll reveal never fires; show everything instead.
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
