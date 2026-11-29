@@ -26,5 +26,8 @@
   "25-dr-rao-dental-solo.html": { "fonts": ["Onest", "Literata"], "signature": "cost-estimator" },
   "26-willow-womens-botanical.html": { "fonts": ["Bodoni Moda", "Mulish"], "signature": "vine-grow" },
   "27-saffron-womens-friendly.html": { "fonts": ["Gabarito", "Be Vietnam Pro"], "signature": "request-summary" },
-  "28-rosemary-womens-blush.html": { "fonts": ["Spectral", "Mukta"], "signature": "stage-picker" }
+  "28-rosemary-womens-blush.html": { "fonts": ["Spectral", "Mukta"], "signature": "stage-picker" },
+  "29-umber-skin-cream.html": { "fonts": ["Gloock", "Instrument Sans"], "signature": "bento-expand" },
+  "30-ember-skin-terracotta.html": { "fonts": ["Familjen Grotesk", "Schibsted Grotesk"], "signature": "strip-slide" },
+  "31-indigo-skin-wordmark.html": { "fonts": ["Urbanist", "Rubik"], "signature": "weight-shift" }
 }
