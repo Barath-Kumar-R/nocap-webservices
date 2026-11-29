@@ -29,5 +29,8 @@
   "28-rosemary-womens-blush.html": { "fonts": ["Spectral", "Mukta"], "signature": "stage-picker" },
   "29-umber-skin-cream.html": { "fonts": ["Gloock", "Instrument Sans"], "signature": "bento-expand" },
   "30-ember-skin-terracotta.html": { "fonts": ["Familjen Grotesk", "Schibsted Grotesk"], "signature": "strip-slide" },
-  "31-indigo-skin-wordmark.html": { "fonts": ["Urbanist", "Rubik"], "signature": "weight-shift" }
+  "31-indigo-skin-wordmark.html": { "fonts": ["Urbanist", "Rubik"], "signature": "weight-shift" },
+  "32-skippingstones-kids-path.html": { "fonts": ["Lilita One", "Lexend"], "signature": "milestone-path" },
+  "33-bluebell-kids-pastel.html": { "fonts": ["Poppins", "Hind"], "signature": "doodle-peek" },
+  "34-jellybean-kids-panels.html": { "fonts": ["Comfortaa", "Noto Sans"], "signature": "colour-panels" }
 }
