@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umber Skin Clinic · Nungambakkam</title>
+<meta name="description" content="Umber Skin Clinic, a fictional dermatology clinic in Nungambakkam. Design portfolio piece, not a live business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6EFE4; --paper:#FBF6EE; --sand:#EADBC6; --peach:#F3DCC2;
+    --choc:#3B2418; --ink:#4F3A2C; --muted:#6B5443;
+    --terra:#A34A21; --terra-d:#843B19; --caramel:#E9C9A4; --line:#E2D2BC;
+    interpolate-size:allow-keywords;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Instrument Sans',system-ui,sans-serif; font-size:17px; line-height:1.6; background:var(--cream); color:var(--ink); -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Gloock',Georgia,'Times New Roman',serif; font-weight:400; color:var(--choc); line-height:1.08; letter-spacing:-0.01em;}
+  h1{font-size:clamp(40px,6.2vw,82px);}
+  h2{font-size:clamp(34px,4.4vw,54px); text-wrap:balance;}
+  h3{font-size:clamp(22px,2.4vw,26px); line-height:1.2;}
+  p{font-size:17px; line-height:1.65; text-wrap:pretty;}
+  a{color:inherit;}
+  em{font-style:normal; color:var(--terra); white-space:nowrap;}
+  section{padding:96px 0; scroll-margin-top:96px;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px;}
+
+  /* Floating pill nav */
+  .top{position:sticky; top:0; z-index:50; padding:14px 14px 0;}
+  .pill{max-width:820px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 5px 5px 12px; background:rgba(251,246,238,.95); border:1px solid var(--line); border-radius:999px; box-shadow:0 12px 28px -20px rgba(59,36,24,.6);}
+  .logo{display:inline-flex; align-items:center; gap:10px; min-height:44px; min-width:44px; padding-right:6px; text-decoration:none; font-family:'Gloock',Georgia,serif; font-size:19px; line-height:1; color:var(--choc);}
+  .logo svg{width:28px; height:28px; flex:none;}
+  .pill-links{display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:flex-end;}
+  .pill-links a{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; border-radius:999px; font-size:15px; font-weight:500; text-decoration:none; color:var(--ink);}
+  .pill-links a:hover{background:var(--sand); color:var(--choc);}
+
+  /* Buttons */
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 28px; border:2px solid var(--terra); border-radius:999px; background:var(--terra); color:var(--paper); font-size:17px; font-weight:600; text-decoration:none;}
+  .btn:hover{background:var(--terra-d); border-color:var(--terra-d);}
+  .nav-book{min-height:44px; padding:0 20px; font-size:15px;}
+  .btn-light{background:transparent; border-color:var(--paper); color:var(--paper);}
+  .btn-light:hover{background:var(--paper); color:var(--choc);}
+  .quiet{display:inline-flex; align-items:center; min-height:44px; color:var(--choc); font-weight:500; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px;}
+
+  /* Hero */
+  .hero{padding:44px 0 72px;}
+  .stage{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr); gap:28px; align-items:center;}
+  .core{grid-column:2; grid-row:1; text-align:center;}
+  .loc{display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:500; color:var(--muted);}
+  .loc::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--terra);}
+  .core h1{margin-top:16px;}
+  .lede{margin:24px auto 0; max-width:30em; font-size:18px; color:var(--muted);}
+  .cta-row{margin-top:32px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:14px 26px;}
+  .badge{grid-column:1; grid-row:1; justify-self:start; display:flex; align-items:center; gap:12px; padding:14px 20px 14px 14px; background:var(--paper); border:1px solid var(--line); border-radius:24px; transform:rotate(-4deg); box-shadow:0 22px 34px -26px rgba(59,36,24,.7);}
+  .badge svg{width:44px; height:44px; flex:none;}
+  .badge b{display:block; font-family:'Gloock',Georgia,serif; font-weight:400; font-size:20px; line-height:1.15; color:var(--choc);}
+  .badge span{display:block; font-size:14px; color:var(--muted);}
+  .quote{grid-column:3; grid-row:1; justify-self:end; max-width:300px; margin:0; padding:24px 26px; background:var(--choc); color:var(--paper); border-radius:8px 30px 8px 30px; transform:rotate(2.5deg); box-shadow:0 24px 40px -28px rgba(59,36,24,.8);}
+  .quote p{font-size:17px; line-height:1.5; color:var(--paper);}
+  .quote figcaption{margin-top:12px; font-size:14px; color:var(--caramel);}
+  .art{margin-top:56px; border-radius:28px; overflow:hidden;}
+  .art svg{display:block; width:100%; height:auto;}
+
+  /* Treatments: bento with native details */
+  #treatments{background:var(--paper);}
+  .split{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:48px; align-items:end;}
+  .split p{margin-top:0; color:var(--muted); font-size:18px; max-width:34em;}
+  .bento{margin-top:56px; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:18px; align-items:start;}
+  .tile{border:1px solid var(--line); border-radius:28px; overflow:hidden; background:var(--cream);}
+  .t-acne{grid-column:1 / span 7; background:var(--sand);}
+  .t-inj{grid-column:8 / span 5; background:var(--peach);}
+  .t-laser{grid-column:1 / span 5; background:var(--choc); border-color:var(--choc); color:var(--paper);}
+  .t-age{grid-column:6 / span 7;}
+  .tile summary{display:block; list-style:none; cursor:pointer; min-height:44px; padding:24px 26px;}
+  .tile summary::-webkit-details-marker{display:none;}
+  .tile-top{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .ico{width:40px; height:40px; color:var(--terra); flex:none;}
+  .price{font-size:15px; font-weight:600; color:var(--choc);}
+  .tile h3{margin-top:18px;}
+  .sum-line{margin-top:14px; display:flex; align-items:center; gap:10px; font-size:15px; font-weight:500; color:var(--choc);}
+  .plus{width:18px; height:18px; flex:none; transition:transform .3s ease;}
+  .tile[open] .plus{transform:rotate(45deg);}
+  .hint-close{display:none;}
+  .tile[open] .hint-open{display:none;}
+  .tile[open] .hint-close{display:inline;}
+  .tile::details-content{block-size:0; overflow:hidden; transition:block-size .3s ease, content-visibility .3s allow-discrete;}
+  .tile[open]::details-content{block-size:auto;}
+  .tile-body{padding:0 26px 26px;}
+  .tile-body p{margin-top:12px; font-size:16px; max-width:40em;}
+  .tile-body .note{color:var(--muted);}
+  .t-laser .ico{color:var(--caramel);}
+  .t-laser .price{color:var(--paper);}
+  .t-laser .sum-line{color:var(--caramel);}
+  .t-laser h3{color:var(--paper);}
+  .t-laser p{color:#EBDCC9;}
+  .t-laser .note{color:#D8BF9F;}
+
+  /* Doctor */
+  #doctor{background:var(--cream);}
+  .doc{display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:56px; align-items:center;}
+  .doc-copy p{margin-top:22px; color:var(--muted); max-width:36em;}
+  .facts{margin-top:32px; border-top:1px solid var(--line);}
+  .facts div{display:grid; grid-template-columns:150px minmax(0,1fr); gap:16px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .facts dt{font-size:14px; color:var(--muted);}
+  .facts dd{font-size:17px; font-weight:500; color:var(--choc);}
+  .doc-art{width:100%; max-width:420px; justify-self:end; border-radius:200px 200px 28px 28px; overflow:hidden;}
+  .doc-art svg{display:block; width:100%; height:auto;}
+
+  /* Patient words */
+  #words{background:var(--sand);}
+  .w-lead{margin-top:40px; max-width:900px;}
+  .w-lead blockquote p{font-family:'Gloock',Georgia,serif; font-size:clamp(24px,3.2vw,38px); line-height:1.3; color:var(--choc); max-width:24em;}
+  .w-lead figcaption{margin-top:18px; font-size:15px; color:var(--muted);}
+  .words-row{margin-top:48px; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start;}
+  .word{margin:0; padding:28px; border-radius:24px;}
+  .word p{font-size:17px; color:var(--ink);}
+  .word figcaption{margin-top:14px; font-size:14px; color:var(--muted);}
+  .w-b{background:var(--paper);}
+  .w-c{margin-top:56px; background:var(--cream); border:1px solid var(--line);}
+  .words .note{margin-top:28px; font-size:16px; color:var(--muted);}
+
+  /* Questions */
+  .qgrid{display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:56px; align-items:start;}
+  .qgrid h2{position:sticky; top:110px;}
+  .qa .item{padding:26px 0; border-bottom:1px solid var(--line);}
+  .qa .item:first-child{border-top:1px solid var(--line);}
+  .qa h3{font-size:22px;}
+  .qa p{margin-top:10px; color:var(--muted); max-width:38em;}
+
+  /* Visit */
+  #contact{background:var(--choc); color:var(--paper);}
+  #contact h2{color:var(--paper);}
+  .vgrid{display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:56px; align-items:start;}
+  .vgrid .lede2{margin-top:22px; max-width:34em; color:#E8D6BF;}
+  .v-actions{margin-top:34px; display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center;}
+  .v-tel{display:inline-flex; align-items:center; min-height:44px; font-size:18px; font-weight:600; color:var(--paper); text-underline-offset:5px;}
+  .v-info{border-top:1px solid rgba(251,246,238,.25);}
+  .v-info div{display:grid; grid-template-columns:130px minmax(0,1fr); gap:16px; padding:14px 0; border-bottom:1px solid rgba(251,246,238,.25);}
+  .v-info dt{font-size:14px; color:var(--caramel);}
+  .v-info dd{font-size:17px; color:var(--paper);}
+  .v-info a{display:inline-flex; align-items:center; min-height:44px; color:var(--paper); text-underline-offset:4px;}
+  footer{background:var(--choc); color:#E8D6BF; padding:0 0 40px;}
+  footer p{font-size:16px; color:#E8D6BF; border-top:1px solid rgba(251,246,238,.15); padding-top:24px;}
+
+  @media (max-width:900px){
+    .stage{grid-template-columns:minmax(0,1fr);}
+    .core{grid-column:1; grid-row:auto;}
+    .badge{grid-column:1; grid-row:auto; justify-self:center; margin-top:36px; transform:rotate(-3deg);}
+    .quote{grid-column:1; grid-row:auto; justify-self:end; margin-top:26px; max-width:320px; transform:rotate(1.5deg);}
+    .split,.doc,.vgrid,.qgrid{grid-template-columns:minmax(0,1fr); gap:32px;}
+    .qgrid h2{position:static;}
+    .bento{grid-template-columns:minmax(0,1fr);}
+    .t-acne,.t-inj,.t-laser,.t-age{grid-column:1;}
+    .t-inj{margin-left:28px;}
+    .t-laser{margin-right:28px;}
+    .doc-art{justify-self:start; max-width:340px;}
+    .words-row{grid-template-columns:minmax(0,1fr);}
+    .w-c{margin-top:0; margin-left:28px;}
+    section{padding:72px 0;}
+  }
+  @media (max-width:720px){
+    .top{padding:10px 10px 0;}
+    .pill{padding:4px 4px 4px 6px; gap:0;}
+    .logo-word{display:none;}
+    .logo{padding:0; justify-content:center;}
+    .pill-links{gap:0;}
+    .pill-links a{padding:0 7px; font-size:14px;}
+    .nav-book{display:none;}
+    .wrap{padding:0 16px;}
+    .hero{padding:28px 0 56px;}
+    .lede{font-size:17px;}
+    .cta-row{margin-top:26px;}
+    .art{margin-top:44px; border-radius:20px;}
+    .facts div,.v-info div{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:360px){
+    .pill{flex-wrap:wrap; justify-content:center; border-radius:24px;}
+    .pill-links{width:100%; justify-content:center;}
+  }
+/* nocap:polish v1 */
+:root{--nc-bg:#3B2418;--nc-fg:#FBF6EE;--nc-accent:#A34A21;--nc-on-accent:#FBF6EE;--nc-radius:10px;--nc-bar-h:calc(65px + env(safe-area-inset-bottom,0px))}
+:focus-visible{outline:3px solid #111!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
+.nc-bar{display:none}
+@media (max-width:720px){
+  html{scroll-padding-bottom:var(--nc-bar-h)}
+  body{padding-bottom:var(--nc-bar-h)}
+  .nc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--nc-bg);border-top:1px solid rgba(128,128,128,.4);font-size:16px;font-weight:700;line-height:1.2}
+  .nc-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--nc-fg);border-radius:var(--nc-radius);color:var(--nc-fg);text-decoration:none}
+  .nc-bar a.nc-book{background:var(--nc-accent);border-color:var(--nc-accent);color:var(--nc-on-accent)}
+  .nc-bar svg{width:20px;height:20px;flex:none}
+  body .wa-float{bottom:calc(var(--nc-bar-h) + 14px)}
+  body:has(.wa-float){padding-bottom:calc(var(--nc-bar-h) + 72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  [class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+<noscript><style>[class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript>
+</head>
+<body>
+
+<header class="top">
+  <nav class="pill" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Umber Skin Clinic, top of page">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="13" fill="#3B2418"/><circle cx="10" cy="11" r="2" fill="#E9C9A4"/><circle cx="17" cy="15" r="1.4" fill="#E9C9A4"/><circle cx="12" cy="18" r="1.1" fill="#E9C9A4"/><circle cx="19" cy="9" r="1" fill="#E9C9A4"/></svg>
+      <span class="logo-word">Umber Skin</span>
+    </a>
+    <div class="pill-links">
+      <a href="#treatments">Treatments</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#questions">Questions</a>
+      <a href="#contact">Visit</a>
+    </div>
+    <a class="btn nav-book" href="#contact">Book</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="stage">
+      <div class="core">
+        <div class="loc">Nungambakkam, Chennai</div>
+        <h1 id="hero-title">Skin care that <em>takes its time</em></h1>
+        <p class="lede">Umber Skin Clinic offers consultations for acne, pigmentation and everyday skin concerns. Every visit starts with questions, and every plan is written down before treatment begins.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Book a consultation</a>
+          <a class="quiet" href="#treatments">See the four areas of care</a>
+        </div>
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="20" fill="none" stroke="#A34A21" stroke-width="1.6"/><circle cx="22" cy="22" r="13" fill="#F3DCC2"/><circle cx="18" cy="20" r="2.2" fill="#3B2418"/><circle cx="25" cy="25" r="1.6" fill="#3B2418"/><circle cx="24" cy="18" r="1.2" fill="#3B2418"/></svg>
+        <div><b>MD Dermatology</b><span>Dr. Divya Ramesh</span></div>
+      </div>
+      <figure class="quote">
+        <blockquote><p>“Nobody rushed me. I left with a written plan and the prices on paper.”</p></blockquote>
+        <figcaption>Patient, Mylapore</figcaption>
+      </figure>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F3D2AE"/>
+            <stop offset=".45" stop-color="#D99466"/>
+            <stop offset=".78" stop-color="#A65A36"/>
+            <stop offset="1" stop-color="#5E3323"/>
+          </linearGradient>
+          <radialGradient id="hglow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#FBE7CF" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#FBE7CF" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+        </defs>
+        <rect width="1200" height="360" fill="url(#hg)"/>
+        <ellipse cx="300" cy="120" rx="280" ry="160" fill="url(#hglow)" filter="url(#soft)"/>
+        <g filter="url(#soft)" opacity=".55">
+          <ellipse cx="880" cy="250" rx="330" ry="120" fill="#F6D7B5"/>
+          <ellipse cx="110" cy="310" rx="230" ry="90" fill="#7A3F27"/>
+        </g>
+        <g fill="none" stroke="#FBE7CF" stroke-opacity=".22" stroke-width="1.2">
+          <path d="M0 180 C200 140 340 220 520 170 S860 120 1200 190"/>
+          <path d="M0 214 C220 176 360 250 560 204 S900 160 1200 226"/>
+          <path d="M0 250 C240 214 380 282 600 240 S940 200 1200 262"/>
+          <path d="M0 96 C180 60 330 120 520 84 S860 44 1200 110"/>
+        </g>
+        <g fill="#4A2616"><circle cx="116" cy="300" r="3.3" opacity="0.27"/><circle cx="14" cy="18" r="2.8" opacity="0.54"/><circle cx="1097" cy="282" r="1.7" opacity="0.35"/><circle cx="321" cy="285" r="3.4" opacity="0.32"/><circle cx="407" cy="12" r="1.5" opacity="0.33"/><circle cx="1037" cy="75" r="3.2" opacity="0.37"/><circle cx="1116" cy="337" r="1.6" opacity="0.56"/><circle cx="614" cy="71" r="3.2" opacity="0.42"/><circle cx="1179" cy="342" r="3.2" opacity="0.28"/><circle cx="1108" cy="319" r="1.7" opacity="0.30"/><circle cx="834" cy="210" r="1.4" opacity="0.34"/><circle cx="1196" cy="111" r="2.2" opacity="0.60"/><circle cx="725" cy="180" r="1.8" opacity="0.55"/><circle cx="390" cy="261" r="1.1" opacity="0.52"/><circle cx="69" cy="204" r="1.3" opacity="0.58"/><circle cx="1131" cy="121" r="2.4" opacity="0.48"/><circle cx="116" cy="51" r="2.2" opacity="0.30"/><circle cx="180" cy="156" r="1.4" opacity="0.37"/><circle cx="690" cy="27" r="2.7" opacity="0.54"/><circle cx="477" cy="103" r="3.1" opacity="0.34"/><circle cx="485" cy="229" r="3.1" opacity="0.74"/><circle cx="613" cy="257" r="2.6" opacity="0.36"/><circle cx="369" cy="153" r="2.9" opacity="0.52"/><circle cx="340" cy="131" r="1.6" opacity="0.57"/><circle cx="165" cy="162" r="2.7" opacity="0.27"/><circle cx="21" cy="158" r="2.5" opacity="0.48"/><circle cx="808" cy="28" r="2.6" opacity="0.27"/><circle cx="940" cy="265" r="3.2" opacity="0.59"/><circle cx="405" cy="56" r="2.8" opacity="0.74"/><circle cx="396" cy="150" r="1.0" opacity="0.31"/><circle cx="331" cy="285" r="0.9" opacity="0.48"/><circle cx="945" cy="260" r="1.7" opacity="0.60"/><circle cx="192" cy="9" r="3.1" opacity="0.58"/><circle cx="1064" cy="79" r="3.1" opacity="0.48"/><circle cx="364" cy="106" r="2.9" opacity="0.57"/><circle cx="1069" cy="188" r="2.4" opacity="0.72"/><circle cx="1082" cy="81" r="2.8" opacity="0.59"/><circle cx="601" cy="256" r="2.0" opacity="0.61"/><circle cx="1020" cy="1" r="1.2" opacity="0.41"/><circle cx="314" cy="262" r="1.0" opacity="0.72"/><circle cx="728" cy="198" r="1.0" opacity="0.31"/><circle cx="350" cy="57" r="1.1" opacity="0.37"/><circle cx="869" cy="113" r="2.2" opacity="0.41"/><circle cx="1060" cy="123" r="1.5" opacity="0.31"/><circle cx="1192" cy="333" r="0.9" opacity="0.63"/><circle cx="1051" cy="232" r="1.9" opacity="0.51"/><circle cx="685" cy="87" r="2.3" opacity="0.57"/><circle cx="961" cy="113" r="2.7" opacity="0.26"/><circle cx="1033" cy="287" r="3.1" opacity="0.46"/><circle cx="757" cy="57" r="2.2" opacity="0.69"/><circle cx="563" cy="267" r="1.6" opacity="0.38"/><circle cx="1109" cy="219" r="2.2" opacity="0.60"/><circle cx="1070" cy="65" r="2.3" opacity="0.35"/><circle cx="333" cy="265" r="1.0" opacity="0.55"/><circle cx="1071" cy="65" r="2.1" opacity="0.60"/><circle cx="65" cy="349" r="2.7" opacity="0.66"/><circle cx="238" cy="1" r="2.1" opacity="0.70"/><circle cx="604" cy="304" r="1.6" opacity="0.39"/><circle cx="50" cy="130" r="2.2" opacity="0.59"/><circle cx="891" cy="57" r="2.7" opacity="0.49"/><circle cx="202" cy="148" r="2.6" opacity="0.30"/><circle cx="1052" cy="73" r="1.0" opacity="0.37"/><circle cx="453" cy="304" r="1.7" opacity="0.68"/><circle cx="37" cy="342" r="1.4" opacity="0.65"/><circle cx="470" cy="194" r="3.3" opacity="0.55"/><circle cx="750" cy="144" r="1.3" opacity="0.28"/><circle cx="768" cy="23" r="0.8" opacity="0.37"/><circle cx="835" cy="8" r="1.9" opacity="0.47"/><circle cx="891" cy="164" r="2.9" opacity="0.46"/><circle cx="490" cy="294" r="1.5" opacity="0.36"/><circle cx="634" cy="252" r="1.0" opacity="0.27"/><circle cx="1020" cy="187" r="2.2" opacity="0.29"/><circle cx="564" cy="212" r="0.9" opacity="0.35"/><circle cx="99" cy="269" r="2.8" opacity="0.61"/><circle cx="749" cy="211" r="1.3" opacity="0.47"/><circle cx="141" cy="18" r="1.4" opacity="0.60"/><circle cx="912" cy="354" r="1.9" opacity="0.41"/><circle cx="547" cy="273" r="3.2" opacity="0.75"/><circle cx="43" cy="260" r="2.7" opacity="0.45"/><circle cx="1072" cy="13" r="1.7" opacity="0.49"/><circle cx="918" cy="50" r="3.2" opacity="0.31"/><circle cx="811" cy="334" r="1.0" opacity="0.42"/><circle cx="890" cy="294" r="1.9" opacity="0.47"/><circle cx="963" cy="202" r="3.2" opacity="0.64"/><circle cx="1047" cy="57" r="2.0" opacity="0.59"/><circle cx="210" cy="52" r="2.2" opacity="0.59"/><circle cx="1054" cy="350" r="1.6" opacity="0.41"/><circle cx="791" cy="22" r="1.2" opacity="0.47"/><circle cx="753" cy="224" r="1.8" opacity="0.56"/><circle cx="438" cy="154" r="1.9" opacity="0.28"/><circle cx="1142" cy="203" r="1.1" opacity="0.54"/><circle cx="68" cy="299" r="1.7" opacity="0.61"/><circle cx="1105" cy="315" r="2.7" opacity="0.38"/><circle cx="139" cy="224" r="2.0" opacity="0.40"/><circle cx="139" cy="109" r="3.4" opacity="0.68"/><circle cx="570" cy="57" r="2.3" opacity="0.47"/><circle cx="245" cy="185" r="1.6" opacity="0.54"/><circle cx="283" cy="91" r="0.9" opacity="0.63"/><circle cx="810" cy="104" r="1.3" opacity="0.56"/><circle cx="312" cy="346" r="1.4" opacity="0.44"/><circle cx="388" cy="217" r="0.8" opacity="0.53"/><circle cx="928" cy="60" r="2.6" opacity="0.36"/><circle cx="1110" cy="13" r="1.8" opacity="0.44"/><circle cx="302" cy="87" r="1.7" opacity="0.46"/><circle cx="1185" cy="209" r="3.0" opacity="0.62"/><circle cx="827" cy="178" r="2.5" opacity="0.38"/><circle cx="1097" cy="215" r="3.3" opacity="0.65"/><circle cx="772" cy="232" r="3.3" opacity="0.43"/><circle cx="639" cy="25" r="3.0" opacity="0.48"/><circle cx="837" cy="142" r="3.0" opacity="0.63"/><circle cx="1026" cy="160" r="1.7" opacity="0.36"/><circle cx="396" cy="125" r="1.0" opacity="0.38"/><circle cx="36" cy="137" r="3.3" opacity="0.57"/><circle cx="100" cy="173" r="1.4" opacity="0.43"/><circle cx="174" cy="191" r="1.1" opacity="0.46"/><circle cx="93" cy="270" r="1.9" opacity="0.66"/><circle cx="3" cy="37" r="1.8" opacity="0.57"/><circle cx="83" cy="17" r="1.6" opacity="0.45"/><circle cx="60" cy="145" r="1.0" opacity="0.70"/><circle cx="652" cy="47" r="1.3" opacity="0.73"/><circle cx="364" cy="345" r="3.0" opacity="0.73"/><circle cx="540" cy="254" r="2.4" opacity="0.33"/><circle cx="1171" cy="257" r="3.3" opacity="0.51"/><circle cx="778" cy="59" r="1.7" opacity="0.73"/><circle cx="492" cy="174" r="1.6" opacity="0.56"/><circle cx="67" cy="268" r="1.2" opacity="0.71"/><circle cx="514" cy="135" r="3.3" opacity="0.35"/><circle cx="118" cy="112" r="2.0" opacity="0.42"/><circle cx="249" cy="291" r="2.5" opacity="0.51"/><circle cx="385" cy="182" r="1.6" opacity="0.68"/><circle cx="1145" cy="77" r="2.5" opacity="0.66"/><circle cx="296" cy="104" r="1.5" opacity="0.35"/><circle cx="5" cy="258" r="3.2" opacity="0.59"/><circle cx="908" cy="328" r="1.0" opacity="0.48"/><circle cx="346" cy="329" r="2.5" opacity="0.36"/><circle cx="115" cy="182" r="1.5" opacity="0.70"/><circle cx="1114" cy="225" r="2.7" opacity="0.40"/><circle cx="493" cy="196" r="2.9" opacity="0.71"/><circle cx="1138" cy="201" r="1.2" opacity="0.71"/><circle cx="222" cy="313" r="3.1" opacity="0.37"/><circle cx="832" cy="140" r="2.2" opacity="0.33"/><circle cx="1013" cy="103" r="3.2" opacity="0.37"/><circle cx="705" cy="241" r="1.1" opacity="0.38"/><circle cx="1103" cy="335" r="0.8" opacity="0.64"/><circle cx="891" cy="226" r="2.4" opacity="0.68"/><circle cx="289" cy="210" r="3.4" opacity="0.43"/><circle cx="127" cy="257" r="3.0" opacity="0.71"/><circle cx="1094" cy="31" r="2.5" opacity="0.64"/><circle cx="621" cy="263" r="3.3" opacity="0.70"/><circle cx="1128" cy="312" r="2.7" opacity="0.31"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="treatments">
+  <div class="wrap">
+    <div class="split">
+      <h2>Four areas of care</h2>
+      <p>Each tile opens in place. Open one to see what it covers and how a course is typically spaced. Dr. Divya confirms the details at your consultation.</p>
+    </div>
+
+    <div class="bento" data-signature="bento-expand">
+      <details class="tile t-acne">
+        <summary>
+          <span class="tile-top">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="currentColor"><circle cx="11" cy="12" r="4"/><circle cx="21" cy="10" r="2.5"/><circle cx="18" cy="21" r="3.5"/><circle cx="8" cy="22" r="2"/></svg>
+            <span class="price">Programme from Rs 2,500</span>
+          </span>
+          <h3>Acne and skin health</h3>
+          <span class="sum-line"><span class="hint-open">Open to see what it covers</span><span class="hint-close">Close</span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        </summary>
+        <div class="tile-body">
+          <p>Covers the first consultation, a plan built around your skin type, medical history and daily routine, and review visits along the way. Acne programmes usually run for several months.</p>
+          <p class="note">Typical timing only. Dr. Divya confirms the details and the cost at your consultation.</p>
+        </div>
+      </details>
+
+      <details class="tile t-inj">
+        <summary>
+          <span class="tile-top">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="currentColor"><path d="M16 3C21 10 25 15 25 20a9 9 0 0 1-18 0C7 15 11 10 16 3Z"/></svg>
+            <span class="price">Consultation first</span>
+          </span>
+          <h3>Injectables</h3>
+          <span class="sum-line"><span class="hint-open">Open to see what it covers</span><span class="hint-close">Close</span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        </summary>
+        <div class="tile-body">
+          <p>Small in-clinic treatments for fine lines and expression lines, for people who want a softer look. Dr. Divya checks suitability first, and will say no when a treatment is not right for you.</p>
+          <p class="note">Sessions are typically short. The plan is confirmed at your consultation.</p>
+        </div>
+      </details>
+
+      <details class="tile t-laser">
+        <summary>
+          <span class="tile-top">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h24M4 16h24M4 23h24"/><circle cx="26" cy="16" r="2" fill="currentColor" stroke="none"/></svg>
+            <span class="price">Series, not one visit</span>
+          </span>
+          <h3>Laser</h3>
+          <span class="sum-line"><span class="hint-open">Open to see what it covers</span><span class="hint-close">Close</span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        </summary>
+        <div class="tile-body">
+          <p>Laser sessions for uneven tone and pigmentation. A course is typically a short series, spaced a few weeks apart. Skin type and history decide the settings.</p>
+          <p class="note">Dr. Divya confirms the number of sessions before any treatment starts.</p>
+        </div>
+      </details>
+
+      <details class="tile t-age">
+        <summary>
+          <span class="tile-top">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="7.5"/><circle cx="16" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg>
+            <span class="price">Long-term plan</span>
+          </span>
+          <h3>Anti-ageing care</h3>
+          <span class="sum-line"><span class="hint-open">Open to see what it covers</span><span class="hint-close">Close</span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        </summary>
+        <div class="tile-body">
+          <p>A steady routine for texture, firmness and sun damage, with periodic review. Treatments are added only when they fit your skin and your goals.</p>
+          <p class="note">Results differ from person to person, and no outcome is promised.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="doctor">
+  <div class="wrap doc">
+    <div class="doc-copy">
+      <h2>Meet Dr. Divya Ramesh</h2>
+      <p>Dr. Divya Ramesh is a dermatologist with an MD in Dermatology. She sees teenagers and adults for acne, pigmentation and everyday skin concerns, and she spends the first visit on your questions.</p>
+      <dl class="facts">
+        <div><dt>Qualification</dt><dd>MD Dermatology</dd></div>
+        <div><dt>Sees patients</dt><dd>Mon to Sat, Nungambakkam</dd></div>
+        <div><dt>First visit</dt><dd>Rs 800, typically about 30 minutes</dd></div>
+      </dl>
+      <p>Every plan is written down before treatment starts. Dr. Divya confirms the details of each procedure with you first.</p>
+    </div>
+    <div class="doc-art" aria-hidden="true">
+      <svg viewBox="0 0 400 480" focusable="false">
+        <defs>
+          <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F8E3CB"/>
+            <stop offset=".5" stop-color="#E2AE83"/>
+            <stop offset="1" stop-color="#B9714A"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="480" fill="url(#dg)"/>
+        <path d="M0 90 C90 70 150 110 230 92 S350 80 400 96 V130 C330 118 260 140 180 124 S60 112 0 128Z" fill="#F4D6B6" opacity=".9"/>
+        <path d="M0 230 C100 210 180 250 260 226 S360 214 400 230" fill="none" stroke="#7A3F27" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M0 340 C120 320 200 360 290 336 S370 330 400 344" fill="none" stroke="#7A3F27" stroke-opacity=".3" stroke-width="2"/>
+        <path d="M300 0 C300 60 286 110 292 200 C298 260 260 300 270 380" fill="none" stroke="#5B2E1A" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="272" cy="392" r="26" fill="#7A3F27"/>
+        <circle cx="240" cy="250" r="22" fill="#F2C48F"/>
+        <circle cx="326" cy="236" r="16" fill="#F2C48F"/>
+        <path d="M40 420 C120 390 160 470 240 440 S340 410 380 450" fill="none" stroke="#9E4A2C" stroke-width="3" stroke-opacity=".6"/>
+        <g fill="#5B2E1A" opacity=".55"><circle cx="70" cy="180" r="3"/><circle cx="96" cy="206" r="2"/><circle cx="130" cy="176" r="2.5"/><circle cx="60" cy="280" r="2"/><circle cx="150" cy="300" r="3"/><circle cx="190" cy="390" r="2"/><circle cx="350" cy="170" r="2.5"/><circle cx="360" cy="300" r="2"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="words">
+  <div class="wrap">
+    <h2>Patient words</h2>
+    <figure class="word w-lead">
+      <blockquote><p>“I came in worried about my skin and left with a plan I could follow. Nobody hurried me through it.”</p></blockquote>
+      <figcaption>Patient, Mylapore</figcaption>
+    </figure>
+    <div class="words-row">
+      <figure class="word w-b">
+        <blockquote><p>“The prices were on paper before anything started. That mattered to me.”</p></blockquote>
+        <figcaption>Patient, Adyar</figcaption>
+      </figure>
+      <figure class="word w-c">
+        <blockquote><p>“Clear questions and clear answers. I asked about each step and got a straight reply.”</p></blockquote>
+        <figcaption>Patient, T. Nagar</figcaption>
+      </figure>
+    </div>
+    <p class="note">Illustrative quotes written for this design portfolio piece, not from real patients.</p>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap qgrid">
+    <h2>Questions</h2>
+    <div class="qa">
+      <div class="item">
+        <h3>Do I need a consultation before any treatment?</h3>
+        <p>Yes. Dr. Divya reviews your skin and medical history first, then writes down the plan and the cost.</p>
+      </div>
+      <div class="item">
+        <h3>How long is the first visit?</h3>
+        <p>Typically about 30 minutes. Bring a list of the products you already use.</p>
+      </div>
+      <div class="item">
+        <h3>Do you see teenagers?</h3>
+        <p>Yes. Dr. Divya reviews acne concerns from the early teens onwards, and a parent or guardian can join if you would like one.</p>
+      </div>
+      <div class="item">
+        <h3>How much does it cost?</h3>
+        <p>The consultation is Rs 800. Programmes and sessions are quoted in writing after the consultation.</p>
+      </div>
+      <div class="item">
+        <h3>Can I message before I visit?</h3>
+        <p>Yes. Message the front desk on WhatsApp to check a slot or ask a question. Replies come during opening hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap vgrid">
+    <div>
+      <h2>Visit us in Nungambakkam</h2>
+      <p class="lede2">Book a consultation online or message the front desk first. Dr. Divya confirms every detail at the visit.</p>
+      <div class="v-actions">
+        <a class="btn btn-light" href="https://wa.me/9198XXXXXXXX">Book on WhatsApp</a>
+        <a class="v-tel" href="tel:+9198XXXXXXXX">+91 98XXX XXXXX</a>
+      </div>
+    </div>
+    <dl class="v-info">
+      <div><dt>Hours</dt><dd>Mon to Sat, 11 AM to 7 PM</dd></div>
+      <div><dt>Consultation</dt><dd>Rs 800</dd></div>
+      <div><dt>Address</dt><dd>Third Floor, 7 Umber Court, Nungambakkam, Chennai</dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+9198XXXXXXXX">+91 98XXX XXXXX</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/9198XXXXXXXX">Message the front desk</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Umber Skin Clinic is a fictional clinic made as a design portfolio piece. It is not a live business.</p>
+  </div>
+</footer>
+
+<div class="nc-bar" role="group" aria-label="Call or book">
+  <a class="nc-call" href="tel:+9198XXXXXXXX"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call</a>
+  <a class="nc-book" href="#contact">Book</a>
+</div>
+<script>
+/* nocap:polish v1 */
+(function () {
+  var bar = document.querySelector('.nc-bar');
+  if (!bar) return;
+  // Match page padding and the WhatsApp float to the bar's real height (larger text sizes, safe areas).
+  function fit() {
+    if (bar.offsetHeight) document.documentElement.style.setProperty('--nc-bar-h', bar.offsetHeight + 'px');
+  }
+  fit();
+  addEventListener('resize', fit);
+  // Without IntersectionObserver the demo's own scroll reveal never fires; show everything instead.
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
