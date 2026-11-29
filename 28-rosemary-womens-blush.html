@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosemary Women's Practice · Velachery</title>
+<meta name="description" content="Rosemary Women's Practice, a fictional women's health clinic in Velachery. Design portfolio piece, not a live business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#FBF1EF; --blush-2:#F4E3DF; --paper:#FFF9F7;
+    --rose:#9C5A62; --ink:#3F3033; --ink-2:#6A5559;
+    --sage:#56684C; --sage-ink:#2F3B2A; --sage-soft:#DCE3D3;
+    --line:#E3CBC6; --deep:#3E4A39;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:20px;}
+  body{font-family:'Mukta',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:17px; line-height:1.7; font-weight:400; background:var(--blush); color:var(--ink); -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Spectral',Georgia,'Times New Roman',serif; font-weight:500; color:var(--rose); letter-spacing:-0.005em;}
+  h3{color:var(--ink);}
+  h4{font-family:'Mukta',system-ui,sans-serif; font-weight:600; font-size:18px; line-height:1.4; color:var(--ink);}
+  a{color:inherit;}
+  ul,dl{list-style:none;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 40px;}
+  p{font-size:16px;}
+  a:focus-visible{outline:3px solid var(--sage); outline-offset:3px;}
+
+  /* Static notice bar: no ticker, no motion */
+  .notice{background:var(--sage-soft); color:var(--sage-ink); font-size:16px; font-weight:500; text-align:center; padding:12px 16px;}
+
+  /* Header */
+  .nav{padding:20px 0;}
+  .nav-inner{display:flex; justify-content:space-between; align-items:center; gap:16px;}
+  .logo{display:inline-flex; flex-direction:column; justify-content:center; min-height:44px; text-decoration:none; font-family:'Spectral',Georgia,serif; font-size:24px; font-weight:500; line-height:1.1; color:var(--rose);}
+  .logo small{font-family:'Mukta',sans-serif; font-size:14px; font-weight:500; color:var(--ink-2); white-space:nowrap;}
+  .nav-right{display:flex; align-items:center; gap:6px 24px; flex-wrap:wrap;}
+  .nav-links{display:flex; gap:0 4px;}
+  .nav-links a{display:inline-flex; align-items:center; min-height:44px; padding:0 10px; font-size:17px; font-weight:500; color:var(--ink); text-decoration:none; border-bottom:1px solid transparent; transition:border-color .3s ease, color .3s ease;}
+  .nav-links a:hover{color:var(--sage); border-bottom-color:var(--sage);}
+  .btn-head{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 22px; border:1.5px solid var(--sage); border-radius:24px; color:var(--sage); font-size:17px; font-weight:600; text-decoration:none; transition:background-color .3s ease, color .3s ease;}
+  .btn-head:hover{background:var(--sage); color:var(--blush);}
+
+  /* Buttons: sage, pill */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 30px; background:var(--sage); color:var(--blush); border-radius:28px; font-size:17px; font-weight:600; text-decoration:none; transition:background-color .3s ease;}
+  .btn:hover{background:#465639;}
+  .btn svg{width:18px; height:18px; flex:none;}
+  .quiet{display:inline-flex; align-items:center; min-height:44px; font-size:17px; font-weight:600; color:var(--sage-ink); text-decoration:none; border-bottom:1px solid var(--sage); padding-bottom:2px;}
+
+  /* Hero: stacked offset panels on the right, one accent phrase */
+  .hero{padding:44px 0 96px;}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr); gap:56px; align-items:center;}
+  .place{display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; color:var(--ink-2);}
+  .place::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--sage); flex:none;}
+  .hero h1{font-size:clamp(40px,5.6vw,68px); line-height:1.06; margin-top:22px; max-width:11em;}
+  .hero h1 em{font-style:italic; color:var(--sage);}
+  .lede{margin-top:26px; font-size:19px; line-height:1.7; color:var(--ink-2); max-width:29em;}
+  .hero-actions{display:flex; align-items:center; gap:16px 30px; flex-wrap:wrap; margin-top:36px;}
+
+  .art{position:relative; padding-bottom:70px;}
+  .panel{border-radius:36px; overflow:hidden; background:var(--blush-2);}
+  .panel svg{display:block; width:100%; height:auto;}
+  .panel-a{width:86%; margin-left:auto;}
+  .panel-b{position:absolute; left:-4%; bottom:0; width:56%; border-radius:28px; border:8px solid var(--blush);}
+  .art .cap{position:absolute; right:0; bottom:8px; width:44%; font-size:14px; color:var(--ink-2); text-align:right; line-height:1.5;}
+
+  /* Stage picker */
+  .care{background:var(--blush-2); padding:104px 0 112px;}
+  .care-head{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:48px; align-items:end;}
+  h2{font-size:clamp(34px,4vw,50px); line-height:1.12;}
+  .care-head p{color:var(--ink-2); max-width:30em;}
+  .stage-tabs{display:none; flex-wrap:wrap; gap:10px; margin-top:48px;}
+  .js .stage-tabs{display:flex;}
+  .stage-tab{display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border:1px solid var(--line); border-radius:24px; background:var(--paper); color:var(--ink); font:inherit; font-size:17px; font-weight:600; cursor:pointer; transition:background-color .3s ease, color .3s ease, border-color .3s ease;}
+  .stage-tab:hover{border-color:var(--sage);}
+  .stage-tab[aria-selected="true"]{background:var(--sage); border-color:var(--sage); color:var(--blush);}
+  .stage-panel{margin-top:36px; display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:24px 56px; align-items:start; animation:panel-in .5s ease both;}
+  .stage-panel[hidden]{display:none;}
+  .stage-panel .intro{margin-top:12px; color:var(--ink-2); max-width:22em;}
+  @keyframes panel-in{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .rows{border-top:1px solid var(--rose);}
+  .rows li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:start; padding:24px 0; border-bottom:1px solid var(--line);}
+  .rows li p{margin-top:6px; color:var(--ink-2); max-width:30em;}
+  .price{font-family:'Spectral',Georgia,serif; font-size:24px; color:var(--sage-ink); white-space:nowrap; line-height:1.3;}
+  .care-foot{margin-top:40px; font-size:16px; color:var(--ink-2); max-width:44em;}
+
+  /* Doctor: offset columns, a quote set low on the right */
+  .doctor{padding:112px 0;}
+  .doctor-grid{display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:64px; align-items:start;}
+  .doctor-copy p{margin-top:20px; font-size:17px; max-width:31em;}
+  .doctor-copy h2{margin-bottom:6px;}
+  .facts{margin-top:36px; border-top:1px solid var(--line);}
+  .facts div{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:16px; padding:16px 0; border-bottom:1px solid var(--line);}
+  .facts dt{font-size:16px; color:var(--ink-2);}
+  .facts dd{font-size:17px; font-weight:600; color:var(--ink);}
+  .doctor-side{margin-top:120px; padding-left:8px;}
+  .doctor-side blockquote{font-family:'Spectral',Georgia,serif; font-style:italic; font-size:clamp(24px,2.8vw,32px); line-height:1.35; color:var(--ink);}
+  .doctor-side figcaption{margin-top:18px; font-size:16px; color:var(--ink-2);}
+  .doctor-note{margin-top:36px; font-size:16px; color:var(--ink-2); max-width:30em;}
+
+  /* Visit: deep sage band */
+  .visit{background:var(--deep); color:var(--blush); padding:104px 0 96px;}
+  .visit h2{color:var(--blush);}
+  .visit-grid{display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:64px; align-items:start;}
+  .address{margin-top:26px; font-size:19px; line-height:1.6; font-style:normal; color:var(--blush);}
+  .hours{margin-top:32px; border-top:1px solid rgba(251,241,239,.3);}
+  .hours div{display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-bottom:1px solid rgba(251,241,239,.3);}
+  .hours dt{font-size:17px;}
+  .hours dd{font-size:17px; font-weight:600;}
+  .visit-note{margin-top:28px; font-size:16px; color:#E4D6D2; max-width:30em;}
+  .contact-stack{display:grid; gap:14px;}
+  .contact-link{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px; padding:0 22px; border:1px solid rgba(251,241,239,.5); border-radius:20px; color:var(--blush); text-decoration:none; font-size:18px; font-weight:600; transition:background-color .3s ease, border-color .3s ease;}
+  .contact-link:hover{background:rgba(251,241,239,.1); border-color:var(--blush);}
+  .contact-link small{display:block; font-size:15px; font-weight:400; color:#E4D6D2;}
+  .contact-link svg{width:24px; height:24px; flex:none; fill:currentColor;}
+  .visit a:focus-visible{outline-color:var(--sage-soft);}
+
+  footer{padding:32px 0 40px; font-size:14px; color:var(--ink-2);}
+  footer .wrap{display:flex; justify-content:space-between; gap:10px 24px; flex-wrap:wrap;}
+
+  /* Tablet */
+  @media (max-width:980px){
+    .hero-grid, .care-head, .doctor-grid, .visit-grid{grid-template-columns:minmax(0,1fr); gap:44px;}
+    .panel-a{width:100%; max-width:520px; margin-left:0;}
+    .art{max-width:520px;}
+    .stage-panel{grid-template-columns:minmax(0,1fr); gap:20px;}
+    .doctor-side{margin-top:0;}
+  }
+  /* Phone */
+  @media (max-width:720px){
+    .nav-right{width:auto;}
+    .btn-head{display:none;}
+    .nav-links a{padding:0 8px;}
+    .hero{padding:28px 0 72px;}
+    .hero h1{font-size:clamp(38px,11vw,50px);}
+    .lede{font-size:18px;}
+    .art{padding-bottom:64px;}
+    .panel-b{width:60%; left:-4%;}
+    .care{padding:80px 0 88px;}
+    .doctor{padding:88px 0;}
+    .visit{padding:88px 0 80px;}
+    .rows li{grid-template-columns:minmax(0,1fr); gap:6px;}
+    .price{font-size:22px;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 16px;}
+    .notice{font-size:16px; text-align:left;}
+  }
+  @media (max-width:480px){
+    .logo{font-size:21px;}
+    .nav-links a{font-size:16px; padding:0 6px;}
+    .nav-links{gap:0;}
+    .nav-right{gap:0;}
+  }
+  @media (max-width:340px){
+    .btn{padding:0 22px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .stage-panel{animation:none;}
+  }
+/* nocap:polish v1 */
+:root{--nc-bg:#3E4A39;--nc-fg:#FBF1EF;--nc-accent:#56684C;--nc-on-accent:#FBF1EF;--nc-radius:10px;--nc-bar-h:calc(65px + env(safe-area-inset-bottom,0px))}
+:focus-visible{outline:3px solid #111!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
+.nc-bar{display:none}
+@media (max-width:720px){
+  html{scroll-padding-bottom:var(--nc-bar-h)}
+  body{padding-bottom:var(--nc-bar-h)}
+  .nc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--nc-bg);border-top:1px solid rgba(128,128,128,.4);font-size:16px;font-weight:700;line-height:1.2}
+  .nc-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--nc-fg);border-radius:var(--nc-radius);color:var(--nc-fg);text-decoration:none}
+  .nc-bar a.nc-book{background:var(--nc-accent);border-color:var(--nc-accent);color:var(--nc-on-accent)}
+  .nc-bar svg{width:20px;height:20px;flex:none}
+  body .wa-float{bottom:calc(var(--nc-bar-h) + 14px)}
+  body:has(.wa-float){padding-bottom:calc(var(--nc-bar-h) + 72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  [class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+<noscript><style>[class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript>
+</head>
+<body>
+
+<div class="notice" role="note">Closed for the holidays from 24 to 26 December. Message us on WhatsApp to plan ahead.</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">Rosemary<small>Women's Practice</small></a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#care">Care</a></li>
+        <li><a href="#doctor">Doctor</a></li>
+        <li><a href="#contact">Visit</a></li>
+      </ul>
+      <a class="btn-head" href="#contact">Book</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="place">Velachery, Chennai</div>
+      <h1>Care that follows you through <em>every stage of life</em>.</h1>
+      <p class="lede">Rosemary Women's Practice is a small, fictional clinic in Velachery for women from their teens to later life. Visits are unhurried, and Dr. Meenakshi Raman explains each step first.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Book a visit</a>
+        <a class="quiet" href="#care">See care by stage</a>
+      </div>
+    </div>
+
+    <div class="art">
+      <figure class="panel panel-a">
+        <svg viewBox="0 0 400 440" role="img" aria-label="A bright consultation room with a window, a rosemary plant and an exam couch, and a doctor in a sage coat holding a clipboard">
+          <rect width="400" height="440" fill="#F4DDD6"/>
+          <rect x="36" y="36" width="168" height="236" rx="84" fill="#FFFCFA"/>
+          <path d="M120 36 V272 M36 150 H204" stroke="#E6C9C1" stroke-width="4"/>
+          <path d="M36 272 L204 272 L262 330 L36 330 Z" fill="#FBEAE3"/>
+          <rect x="262" y="60" width="96" height="120" rx="14" fill="#FFFCFA" stroke="#E6C9C1" stroke-width="3"/>
+          <rect x="278" y="80" width="64" height="8" rx="4" fill="#56684C"/>
+          <rect x="278" y="100" width="40" height="6" rx="3" fill="#D9B5AB"/>
+          <rect x="278" y="116" width="52" height="6" rx="3" fill="#D9B5AB"/>
+          <rect x="278" y="132" width="30" height="6" rx="3" fill="#D9B5AB"/>
+          <rect x="0" y="330" width="400" height="110" fill="#E8C9BF"/>
+          <ellipse cx="236" cy="404" rx="92" ry="8" fill="#D9B5AB" opacity="0.7"/>
+          <rect x="52" y="300" width="124" height="26" rx="12" fill="#C4968B"/>
+          <rect x="62" y="324" width="10" height="46" fill="#8A6A63"/>
+          <rect x="158" y="324" width="10" height="46" fill="#8A6A63"/>
+          <path d="M342 262 V170 M342 220 Q320 212 318 190 M342 200 Q362 190 364 170 M342 182 Q328 176 326 160" stroke="#56684C" stroke-width="3" fill="none"/>
+          <rect x="314" y="262" width="56" height="70" rx="12" fill="#B9775F"/>
+          <ellipse cx="318" cy="200" rx="7" ry="14" transform="rotate(-25 318 200)" fill="#7E9470"/>
+          <ellipse cx="364" cy="180" rx="7" ry="14" transform="rotate(25 364 180)" fill="#7E9470"/>
+          <ellipse cx="326" cy="162" rx="6" ry="12" transform="rotate(-15 326 162)" fill="#7E9470"/>
+          <rect x="184" y="196" width="104" height="150" rx="50" fill="#7E9470"/>
+          <path d="M210 200 L236 240 L262 200" stroke="#FFFCFA" stroke-width="4" fill="none"/>
+          <rect x="184" y="230" width="22" height="92" rx="11" fill="#6C8362"/>
+          <rect x="266" y="226" width="22" height="78" rx="11" fill="#6C8362"/>
+          <path d="M214 204 Q206 246 236 252 Q266 246 258 204" stroke="#3F3033" stroke-width="3" fill="none"/>
+          <circle cx="236" cy="256" r="6" fill="#3F3033"/>
+          <circle cx="236" cy="168" r="28" fill="#E0B4A0"/>
+          <path d="M208 164 Q206 132 236 132 Q266 132 264 164 Q256 146 236 146 Q216 146 208 164 Z" fill="#3F3033"/>
+          <circle cx="236" cy="128" r="13" fill="#3F3033"/>
+          <rect x="270" y="262" width="36" height="46" rx="4" fill="#FFFCFA" stroke="#3F3033" stroke-width="2"/>
+          <rect x="276" y="274" width="24" height="4" rx="2" fill="#D9B5AB"/>
+          <rect x="276" y="284" width="24" height="4" rx="2" fill="#D9B5AB"/>
+          <rect x="276" y="294" width="16" height="4" rx="2" fill="#D9B5AB"/>
+          <rect x="206" y="340" width="22" height="64" rx="8" fill="#3F3033"/>
+          <rect x="236" y="340" width="22" height="64" rx="8" fill="#3F3033"/>
+          <ellipse cx="217" cy="406" rx="16" ry="7" fill="#2F2326"/>
+          <ellipse cx="247" cy="406" rx="16" ry="7" fill="#2F2326"/>
+        </svg>
+      </figure>
+
+      <figure class="panel panel-b">
+        <svg viewBox="0 0 300 240" role="img" aria-label="A rosemary sprig in a terracotta vase beside a pale window">
+          <rect width="300" height="240" fill="#E7D2C9"/>
+          <circle cx="214" cy="84" r="66" fill="#FFF6EE"/>
+          <path d="M0 0 H70 L40 196 H0 Z" fill="#FFF6EE" opacity="0.55"/>
+          <rect x="0" y="196" width="300" height="44" fill="#D9BBB0"/>
+          <path d="M150 152 Q128 100 112 40 M150 152 Q160 100 184 58 M150 152 Q146 96 150 30" stroke="#56684C" stroke-width="3" fill="none"/>
+          <g fill="#7E9470">
+            <ellipse cx="132" cy="120" rx="8" ry="3.5" transform="rotate(-55 132 120)"/>
+            <ellipse cx="124" cy="100" rx="8" ry="3.5" transform="rotate(-65 124 100)"/>
+            <ellipse cx="118" cy="78" rx="8" ry="3.5" transform="rotate(-70 118 78)"/>
+            <ellipse cx="114" cy="58" rx="7" ry="3" transform="rotate(-75 114 58)"/>
+            <ellipse cx="156" cy="116" rx="8" ry="3.5" transform="rotate(50 156 116)"/>
+            <ellipse cx="164" cy="96" rx="8" ry="3.5" transform="rotate(55 164 96)"/>
+            <ellipse cx="174" cy="76" rx="8" ry="3.5" transform="rotate(60 174 76)"/>
+            <ellipse cx="182" cy="60" rx="7" ry="3" transform="rotate(60 182 60)"/>
+            <ellipse cx="146" cy="96" rx="8" ry="3.5" transform="rotate(-80 146 96)"/>
+            <ellipse cx="150" cy="72" rx="8" ry="3.5" transform="rotate(80 150 72)"/>
+          </g>
+          <rect x="104" y="150" width="92" height="14" rx="6" fill="#B87B6A"/>
+          <path d="M96 236 L112 164 H188 L204 236 Z" fill="#C98F7E"/>
+        </svg>
+      </figure>
+      <div class="cap">Rosemary for the waiting room, in the afternoon light.</div>
+    </div>
+  </div>
+</header>
+
+<section class="care" id="care" data-signature="stage-picker" aria-labelledby="care-title">
+  <div class="wrap">
+    <div class="care-head">
+      <h2 id="care-title">Care for every stage</h2>
+      <p>Choose the stage that fits you. Visits are typical, and Dr. Meenakshi confirms the details at your chair. Prices are in rupees.</p>
+    </div>
+
+    <div class="stage-tabs" role="tablist" aria-label="Life stage">
+      <button class="stage-tab" type="button" role="tab" id="tab-teens" aria-controls="panel-teens" aria-selected="true" tabindex="0">Teens</button>
+      <button class="stage-tab" type="button" role="tab" id="tab-pregnancy" aria-controls="panel-pregnancy" aria-selected="false" tabindex="-1">Pregnancy</button>
+      <button class="stage-tab" type="button" role="tab" id="tab-forties" aria-controls="panel-forties" aria-selected="false" tabindex="-1">40s and beyond</button>
+      <button class="stage-tab" type="button" role="tab" id="tab-menopause" aria-controls="panel-menopause" aria-selected="false" tabindex="-1">Menopause</button>
+    </div>
+
+    <div class="stage-panel" role="tabpanel" id="panel-teens" aria-labelledby="tab-teens">
+      <div>
+        <h3>Teens</h3>
+        <p class="intro">Growing up brings questions, and some of them are private. Visits here are slow and clear, and you can ask for time alone with the doctor.</p>
+      </div>
+      <ul class="rows">
+        <li>
+          <div>
+            <h4>First private consultation</h4>
+            <p>Typically 25 minutes. Dr. Meenakshi asks about your health and cycle, then explains what comes next.</p>
+          </div>
+          <span class="price">Rs 500</span>
+        </li>
+        <li>
+          <div>
+            <h4>Periods and growth review</h4>
+            <p>Typically 20 minutes to talk through cycles, energy and sleep. The doctor confirms the plan with you.</p>
+          </div>
+          <span class="price">Rs 500</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="stage-panel" role="tabpanel" id="panel-pregnancy" aria-labelledby="tab-pregnancy">
+      <div>
+        <h3>Pregnancy</h3>
+        <p class="intro">From the first test to the last weeks, we plan visits around you. Each step is explained at your chair before it begins.</p>
+      </div>
+      <ul class="rows">
+        <li>
+          <div>
+            <h4>Early pregnancy consultation</h4>
+            <p>Typically 30 minutes to confirm dates, talk through your history and plan the first scans.</p>
+          </div>
+          <span class="price">Rs 500</span>
+        </li>
+        <li>
+          <div>
+            <h4>Scan review visit</h4>
+            <p>Typically 20 minutes to go through your scan report with you, in plain words.</p>
+          </div>
+          <span class="price">Rs 600</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="stage-panel" role="tabpanel" id="panel-forties" aria-labelledby="tab-forties">
+      <div>
+        <h3>40s and beyond</h3>
+        <p class="intro">Work, family and health all shift in your forties. Our visits cover routine checks and the questions that come with them.</p>
+      </div>
+      <ul class="rows">
+        <li>
+          <div>
+            <h4>Pap smear</h4>
+            <p>A short test of the cervix, typically a few minutes. The doctor confirms the details and explains the next step.</p>
+          </div>
+          <span class="price">Rs 800</span>
+        </li>
+        <li>
+          <div>
+            <h4>Routine women's check-up</h4>
+            <p>Typically 30 minutes, with a review of blood pressure, weight and family history.</p>
+          </div>
+          <span class="price">Rs 700</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="stage-panel" role="tabpanel" id="panel-menopause" aria-labelledby="tab-menopause">
+      <div>
+        <h3>Menopause</h3>
+        <p class="intro">Changes in sleep, mood and body can come in waves. We listen first, then plan any next steps together.</p>
+      </div>
+      <ul class="rows">
+        <li>
+          <div>
+            <h4>Menopause consultation</h4>
+            <p>Typically 30 minutes to talk through symptoms, history and what has changed. The plan is agreed with you before anything starts.</p>
+          </div>
+          <span class="price">Rs 500</span>
+        </li>
+        <li>
+          <div>
+            <h4>Bone and heart health review</h4>
+            <p>Typically 40 minutes, ending with a short plan written down for you to take home.</p>
+          </div>
+          <span class="price">Rs 1,200</span>
+        </li>
+      </ul>
+    </div>
+
+    <p class="care-foot">Timings and steps shown here are typical. Dr. Meenakshi confirms the details of any procedure before you agree to it.</p>
+  </div>
+</section>
+
+<section class="doctor" id="doctor">
+  <div class="wrap doctor-grid">
+    <div class="doctor-copy">
+      <h2>Dr. Meenakshi</h2>
+      <p>Dr. Meenakshi Raman is a consultant obstetrician and gynaecologist. She has practised in Velachery for eighteen years, and she sees women from their teens to later life.</p>
+      <p>Her approach is simple. She listens first, explains each step in plain words, and waits for your questions before anything begins.</p>
+      <dl class="facts">
+        <div><dt>Practice</dt><dd>Velachery, since 2008</dd></div>
+        <div><dt>Sees</dt><dd>Teens, pregnancy and later life</dd></div>
+        <div><dt>Speaks</dt><dd>English, Tamil and Hindi</dd></div>
+      </dl>
+      <p class="doctor-note">Procedures are described as typical. Dr. Meenakshi confirms the details before you agree.</p>
+    </div>
+    <figure class="doctor-side">
+      <blockquote>She asked what I wanted from the visit before she said a word. I left knowing what came next.</blockquote>
+      <figcaption>Patient, Velachery</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="visit" id="contact" aria-labelledby="visit-title">
+  <div class="wrap visit-grid">
+    <div>
+      <h2 id="visit-title">Visit us</h2>
+      <address class="address">Plot 9, Second Cross Street, Velachery, Chennai 600042</address>
+      <dl class="hours">
+        <div><dt>Monday to Saturday</dt><dd>10 to 1 and 4 to 7</dd></div>
+        <div><dt>Sunday</dt><dd>Closed</dd></div>
+      </dl>
+      <p class="visit-note">Please bring a list of your questions. Holiday closures are shown at the top of this page.</p>
+    </div>
+    <div class="contact-stack">
+      <a class="contact-link" href="tel:+9198XXXXXXXX">
+        <span>Call the clinic<small>+91 98XXX XXXXX</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </a>
+      <a class="contact-link" href="https://wa.me/9198XXXXXXXX">
+        <span>Message on WhatsApp<small>Replies within clinic hours</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Rosemary Women's Practice is a fictional clinic in Velachery.</span>
+    <span>Design portfolio piece, not a live business.</span>
+  </div>
+</footer>
+
+<div class="nc-bar" role="group" aria-label="Call or book">
+  <a class="nc-call" href="tel:+9198XXXXXXXX"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call</a>
+  <a class="nc-book" href="#contact">Book</a>
+</div>
+<script>
+/* Life-stage picker: arrow keys, Home and End move between tabs; one panel shows at a time. */
+(function () {
+  document.documentElement.classList.add('js');
+  var root = document.querySelector('[data-signature="stage-picker"]');
+  if (!root) return;
+  var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+  var panels = [].slice.call(root.querySelectorAll('[role="tabpanel"]'));
+  function select(i, moveFocus) {
+    tabs.forEach(function (t, j) {
+      var on = j === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p, j) { p.hidden = j !== i; });
+    if (moveFocus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i, false); });
+    t.addEventListener('keydown', function (e) {
+      var n;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      select(n, true);
+    });
+  });
+  select(0, false);
+})();
+</script>
+<script>
+/* nocap:polish v1 */
+(function () {
+  var bar = document.querySelector('.nc-bar');
+  if (!bar) return;
+  // Match page padding and the WhatsApp float to the bar's real height (larger text sizes, safe areas).
+  function fit() {
+    if (bar.offsetHeight) document.documentElement.style.setProperty('--nc-bar-h', bar.offsetHeight + 'px');
+  }
+  fit();
+  addEventListener('resize', fit);
+  // Without IntersectionObserver the demo's own scroll reveal never fires; show everything instead.
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
