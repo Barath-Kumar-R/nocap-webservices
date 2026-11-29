@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandalwood Dental Studio · Mylapore</title>
+<meta name="description" content="Sandalwood Dental Studio, a fictional calm dental studio in Mylapore. Design portfolio piece, not a live business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300..700;1,300..700&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F4EDE3; --sand-2:#EBE0CF; --sand-3:#E2D3BC;
+    --walnut:#2D2119; --walnut-2:#5A4838; --brass:#7D5F25; --brass-ink:#FFF8EE;
+    --line:#D3C4AC; --glow:#FFE9C2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:24px;}
+  body{font-family:'Albert Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:17px; line-height:1.65; background:var(--sand); color:var(--walnut); -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Newsreader',Georgia,'Times New Roman',serif; font-weight:300; letter-spacing:-0.01em; line-height:1.08;}
+  a{color:inherit;}
+  ul{list-style:none;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 40px;}
+  .eyebrow{font-size:14px; letter-spacing:0.16em; text-transform:uppercase; color:var(--brass); font-weight:600;}
+  a:focus-visible{outline:3px solid var(--brass); outline-offset:3px;}
+
+  /* Header: logo, four quiet links, one outlined booking button */
+  .nav{padding:28px 0 0;}
+  .nav-inner{display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;}
+  .logo{display:inline-flex; flex-direction:column; justify-content:center; min-height:44px; text-decoration:none; font-family:'Newsreader',Georgia,serif; font-size:24px; font-weight:400; line-height:1.1;}
+  .logo span{font-family:'Albert Sans',sans-serif; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:var(--walnut-2); font-weight:500;}
+  .nav-right{display:flex; align-items:center; gap:8px 28px; flex-wrap:wrap;}
+  .nav-links{display:flex; flex-wrap:wrap; gap:0 6px;}
+  .nav-links a{display:inline-flex; align-items:center; min-height:44px; padding:0 8px; font-size:16px; text-decoration:none; color:var(--walnut-2); border-bottom:1px solid transparent; transition:color .3s ease, border-color .3s ease;}
+  .nav-links a:hover{color:var(--walnut); border-bottom-color:var(--brass);}
+  .btn-line{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 22px; border:1px solid var(--walnut); font-size:16px; font-weight:600; text-decoration:none; transition:background-color .3s ease, color .3s ease;}
+  .btn-line:hover{background:var(--walnut); color:var(--sand);}
+
+  /* Buttons */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 30px; background:var(--brass); color:var(--brass-ink); font-size:16px; font-weight:600; letter-spacing:0.01em; text-decoration:none; transition:background-color .3s ease;}
+  .btn:hover{background:#6A5020;}
+  .btn svg{width:18px; height:18px; flex:none;}
+  .quiet{display:inline-flex; align-items:center; min-height:44px; font-size:16px; font-weight:500; color:var(--walnut); text-decoration:none; border-bottom:1px solid var(--brass); padding-bottom:2px;}
+
+  /* Hero: thin serif headline, art on the right, one soft light sweep on load */
+  .hero{position:relative; overflow:hidden; padding:72px 0 120px;}
+  .hero .wrap{position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr); gap:56px; align-items:end;}
+  .dawn{position:absolute; top:0; bottom:0; left:0; width:55%; z-index:0; pointer-events:none;
+    background:linear-gradient(100deg, rgba(255,233,194,0) 0%, rgba(255,233,194,0.85) 50%, rgba(255,233,194,0) 100%);
+    transform:translateX(-100%); animation:dawn-sweep 1.2s cubic-bezier(.45,0,.2,1) 1 forwards;}
+  @keyframes dawn-sweep{from{transform:translateX(-100%);} to{transform:translateX(200%);}}
+  .hero h1{font-size:clamp(46px,6.4vw,88px); line-height:1.02; margin-top:26px; max-width:9.5em;}
+  .hero h1 em{font-style:italic; color:var(--brass);}
+  .lede{margin-top:30px; font-size:19px; line-height:1.7; color:var(--walnut-2); max-width:30em;}
+  .hero-actions{display:flex; align-items:center; gap:14px 32px; flex-wrap:wrap; margin-top:40px;}
+  .hero-art{position:relative; margin:0 -16px 0 0;}
+  .hero-art svg{display:block; width:100%; height:auto;}
+  .hero-art figcaption{margin-top:14px; font-size:14px; color:var(--walnut-2); text-align:right;}
+
+  /* Sections */
+  section{padding:112px 0;}
+  .sec-head{display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:56px; align-items:start;}
+  h2{font-size:clamp(34px,4vw,52px); line-height:1.12; margin-top:18px;}
+  h2 em{font-style:italic; color:var(--brass);}
+  .note{font-size:16px; color:var(--walnut-2); margin-top:20px; max-width:34em;}
+
+  /* How we look after you: plain list, no numbers, offset to the right */
+  .care{background:var(--sand-2);}
+  .care-list{margin-top:8px; border-top:1px solid var(--walnut);}
+  .care-list li{padding:26px 0 24px; border-bottom:1px solid var(--line); font-size:19px; line-height:1.55; color:var(--walnut);}
+
+  /* Treatments: two families, staggered */
+  .treat-intro{margin-top:72px;}
+  .families{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 64px; margin-top:64px; align-items:start;}
+  .family h3{font-size:34px; line-height:1.15;}
+  .family-tag{font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:var(--walnut-2); font-weight:600; margin-bottom:14px;}
+  .family + .family{margin-top:96px; padding:44px 40px 40px; background:var(--sand-3);}
+  .items{margin-top:28px; border-top:1px solid var(--walnut);}
+  .items li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:start; padding:26px 0; border-bottom:1px solid var(--line);}
+  .items h4{font-family:'Albert Sans',sans-serif; font-size:18px; font-weight:600; line-height:1.4;}
+  .items p{margin-top:6px; font-size:16px; color:var(--walnut-2); max-width:26em;}
+  .price{font-family:'Newsreader',Georgia,serif; font-size:28px; white-space:nowrap; color:var(--walnut); line-height:1.2;}
+  .treat-foot{margin-top:56px; font-size:16px; color:var(--walnut-2); max-width:44em;}
+
+  /* Dr. Kamala and one large quote */
+  .doctor{padding-bottom:120px;}
+  .doctor-grid{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px; align-items:start;}
+  .doctor-note{margin-top:24px; font-size:17px; color:var(--walnut-2); max-width:30em;}
+  .sign{margin-top:28px; font-family:'Newsreader',Georgia,serif; font-style:italic; font-size:22px; color:var(--walnut);}
+  .sign span{display:block; font-family:'Albert Sans',sans-serif; font-style:normal; font-size:15px; color:var(--walnut-2); margin-top:2px;}
+  .quote{margin-top:24px; padding-top:40px; border-top:1px solid var(--line);}
+  .quote blockquote{font-family:'Newsreader',Georgia,serif; font-style:italic; font-weight:300; font-size:clamp(30px,3.6vw,46px); line-height:1.25; color:var(--walnut); text-indent:-0.4em;}
+  .quote figcaption{margin-top:28px; font-size:15px; letter-spacing:0.08em; text-transform:uppercase; color:var(--walnut-2);}
+
+  /* Visit: full-width tinted band, contact details */
+  .visit{background:var(--walnut); color:var(--sand); padding:112px 0 96px;}
+  .visit h2{color:var(--sand);}
+  .visit h2 em{color:#D9B878;}
+  .visit-grid{display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:64px; align-items:start;}
+  .visit .eyebrow{color:#D9B878;}
+  .address{margin-top:28px; font-size:19px; line-height:1.6; font-style:normal; color:var(--sand);}
+  .hours{margin-top:40px; border-top:1px solid rgba(244,237,227,.3);}
+  .hours div{display:flex; justify-content:space-between; gap:20px; padding:16px 0; border-bottom:1px solid rgba(244,237,227,.3);}
+  .hours dt{font-size:17px;}
+  .hours dd{font-family:'Newsreader',Georgia,serif; font-size:22px;}
+  .contact-stack{display:grid; gap:14px;}
+  .contact-link{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; padding:0 24px; border:1px solid rgba(244,237,227,.45); color:var(--sand); text-decoration:none; font-size:18px; font-weight:500; transition:background-color .3s ease, border-color .3s ease;}
+  .contact-link:hover{background:rgba(244,237,227,.1); border-color:var(--sand);}
+  .contact-link small{display:block; font-size:14px; color:#CDBFA8; font-weight:400;}
+  .contact-link svg{width:22px; height:22px; flex:none; fill:currentColor;}
+  .visit-note{margin-top:28px; font-size:16px; color:#D8CCBA; max-width:30em;}
+  .visit a:focus-visible{outline-color:#D9B878;}
+
+  footer{padding:36px 0 44px; font-size:14px; color:var(--walnut-2);}
+  footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wrap:wrap;}
+
+  /* Tablet and phone */
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr); gap:48px;}
+    .hero-art{max-width:460px; width:100%; margin:0 0 0 auto;}
+    .sec-head, .doctor-grid, .visit-grid{grid-template-columns:minmax(0,1fr); gap:28px;}
+    .families{grid-template-columns:minmax(0,1fr); gap:56px;}
+    .family + .family{margin-top:0;}
+  }
+  @media (max-width:720px){
+    .nav{padding-top:20px;}
+    .nav-right{width:100%; justify-content:space-between;}
+    .nav-right .btn-line{display:none;}
+    .nav-links{gap:0 2px;}
+    .nav-links a{padding:0 10px;}
+    .hero{padding:44px 0 88px;}
+    .hero h1{font-size:clamp(40px,11vw,52px);}
+    .lede{font-size:18px;}
+    section{padding:88px 0;}
+    .family + .family{padding:36px 22px 30px;}
+    .items li{grid-template-columns:minmax(0,1fr);}
+    .price{font-size:26px;}
+    .visit{padding:88px 0 80px;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 16px;}
+    .nav-links a{font-size:16px;}
+    .hero-art{margin-right:-4px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .dawn{display:none;}
+  }
+  @media (max-width:360px){
+    .btn{padding:0 22px;}
+  }
+/* nocap:polish v1 */
+:root{--nc-bg:#2D2119;--nc-fg:#F4EDE3;--nc-accent:#7D5F25;--nc-on-accent:#F4EDE3;--nc-radius:10px;--nc-bar-h:calc(65px + env(safe-area-inset-bottom,0px))}
+:focus-visible{outline:3px solid #111!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
+.nc-bar{display:none}
+@media (max-width:720px){
+  html{scroll-padding-bottom:var(--nc-bar-h)}
+  body{padding-bottom:var(--nc-bar-h)}
+  .nc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--nc-bg);border-top:1px solid rgba(128,128,128,.4);font-size:16px;font-weight:700;line-height:1.2}
+  .nc-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--nc-fg);border-radius:var(--nc-radius);color:var(--nc-fg);text-decoration:none}
+  .nc-bar a.nc-book{background:var(--nc-accent);border-color:var(--nc-accent);color:var(--nc-on-accent)}
+  .nc-bar svg{width:20px;height:20px;flex:none}
+  body .wa-float{bottom:calc(var(--nc-bar-h) + 14px)}
+  body:has(.wa-float){padding-bottom:calc(var(--nc-bar-h) + 72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  [class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+<noscript><style>[class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">Sandalwood<span>Dental Studio</span></a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#care">Care</a></li>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#dr-kamala">Dr. Kamala</a></li>
+        <li><a href="#contact">Visit</a></li>
+      </ul>
+      <a class="btn-line" href="#contact">Book</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top" data-signature="dawn-sweep">
+  <span class="dawn" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Mylapore, Chennai</p>
+      <h1>Dentistry at a slower pace, in a room made for <em>quiet</em>.</h1>
+      <p class="lede">Sandalwood Dental Studio is a small, fictional studio for check-ups, gentle polish and planned cosmetic work. Each step is explained before it begins.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Book a visit</a>
+        <a class="quiet" href="#treatments">See treatments and prices</a>
+      </div>
+    </div>
+
+    <figure class="hero-art">
+      <svg viewBox="0 0 440 520" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#EFE3CF"/>
+            <stop offset="1" stop-color="#E4D3B8"/>
+          </linearGradient>
+          <radialGradient id="windowG" cx="0.5" cy="0.35" r="0.7">
+            <stop offset="0" stop-color="#FFF8E4"/>
+            <stop offset="1" stop-color="#F0D9AE"/>
+          </radialGradient>
+          <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFE9B8" stop-opacity="0.75"/>
+            <stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="440" height="520" fill="url(#wallG)"/>
+        <rect x="0" y="392" width="440" height="128" fill="#D8C4A2"/>
+        <line x1="0" y1="392" x2="440" y2="392" stroke="#BFA57F" stroke-width="2"/>
+        <polygon points="122,330 318,330 420,392 20,392" fill="url(#beamG)"/>
+        <path d="M118 330 V160 A102 102 0 0 1 322 160 V330 Z" fill="url(#windowG)" stroke="#C4AA80" stroke-width="3"/>
+        <line x1="220" y1="58" x2="220" y2="330" stroke="#C4AA80" stroke-width="4"/>
+        <line x1="118" y1="200" x2="322" y2="200" stroke="#C4AA80" stroke-width="4"/>
+        <rect x="88" y="326" width="264" height="10" rx="2" fill="#B89A6E"/>
+        <rect x="150" y="238" width="150" height="112" rx="44" fill="#8B6B4B"/>
+        <rect x="170" y="284" width="112" height="44" rx="20" fill="#C49A6C"/>
+        <rect x="130" y="334" width="180" height="62" rx="26" fill="#A37D5A"/>
+        <rect x="112" y="300" width="42" height="104" rx="20" fill="#7A5C40"/>
+        <rect x="290" y="300" width="42" height="104" rx="20" fill="#7A5C40"/>
+        <rect x="140" y="388" width="11" height="24" rx="3" fill="#3E2C1E"/>
+        <rect x="289" y="388" width="11" height="24" rx="3" fill="#3E2C1E"/>
+        <rect x="340" y="352" width="6" height="40" fill="#3E2C1E"/>
+        <ellipse cx="343" cy="350" rx="34" ry="7" fill="#6E5238"/>
+        <path d="M352 350 q-10 -28 4 -46 q14 18 4 46 z" fill="#B7895A"/>
+        <path d="M356 318 q-18 -18 -30 -10" stroke="#6D7A55" stroke-width="3" fill="none"/>
+        <rect x="44" y="418" width="52" height="54" rx="8" fill="#B07A55"/>
+        <ellipse cx="58" cy="382" rx="13" ry="40" transform="rotate(-16 58 382)" fill="#7E8A63"/>
+        <ellipse cx="84" cy="374" rx="11" ry="36" transform="rotate(14 84 374)" fill="#6D7A55"/>
+        <circle cx="390" cy="112" r="6" fill="#E9C98F" opacity="0.7"/>
+        <circle cx="404" cy="144" r="3" fill="#E9C98F" opacity="0.7"/>
+      </svg>
+      <figcaption>A treatment room, drawn for the afternoon light.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="care" id="care">
+  <div class="wrap sec-head">
+    <div>
+      <h2>How we look after you</h2>
+    </div>
+    <ul class="care-list">
+      <li>You can ask for a pause at any point, and we will stop.</li>
+      <li>We explain each step in plain words before we take it.</li>
+      <li>Nothing is done on your first visit unless you ask for it.</li>
+      <li>Your notes stay with you, and we share them only with your consent.</li>
+      <li>The lights are low, the chair reclines fully, and the room stays quiet.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="treatments">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Two ways to spend time with us</h2>
+      </div>
+      <p class="note">Everyday care keeps things steady. Signature care is for those who want to plan a change slowly. Prices are in rupees.</p>
+    </div>
+
+    <div class="families">
+      <div class="family">
+        <p class="family-tag">Everyday care</p>
+        <h3>Check, clean, keep steady</h3>
+        <ul class="items">
+          <li>
+            <div>
+              <h4>Check-up and x-ray review</h4>
+              <p>Typically about 30 minutes. We look, talk, and leave you with a plan in plain words. Dr. Kamala confirms the details at your chair.</p>
+            </div>
+            <span class="price">Rs 500</span>
+          </li>
+          <li>
+            <div>
+              <h4>Polish and scale</h4>
+              <p>A typical session takes about 45 minutes, with a rest between steps if you need one.</p>
+            </div>
+            <span class="price">Rs 1,000</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="family">
+        <p class="family-tag">Signature care</p>
+        <h3>Plan a change, slowly</h3>
+        <ul class="items">
+          <li>
+            <div>
+              <h4>Veneer consultation</h4>
+              <p>Typically 60 minutes to look at shade, shape and bite. Photographs are taken only with your consent.</p>
+            </div>
+            <span class="price">Rs 800</span>
+          </li>
+          <li>
+            <div>
+              <h4>Smile planning session</h4>
+              <p>Usually two visits, so you can think between them. We agree on a path before anything is booked.</p>
+            </div>
+            <span class="price">Rs 1,200</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="treat-foot">Timings and steps shown here are typical. Dr. Kamala Sundar confirms the details of any procedure before you agree to it.</p>
+  </div>
+</section>
+
+<section class="doctor" id="dr-kamala">
+  <div class="wrap doctor-grid">
+    <div>
+      <h2>A quiet word from Dr. Kamala</h2>
+      <p class="doctor-note">I trained to slow things down. Most fear in a dental chair comes from not knowing what comes next, so we tell you first and then we begin.</p>
+      <p class="sign">Dr. Kamala Sundar<span>BDS, founder of the studio</span></p>
+    </div>
+    <figure class="quote">
+      <blockquote>I had not sat in a dentist's chair for eleven years. Nobody rushed me, and the room was quiet enough that I forgot to be nervous.</blockquote>
+      <figcaption>Patient, Mylapore</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="visit" id="contact">
+  <div class="wrap visit-grid">
+    <div>
+      <h2>Find us in Mylapore</h2>
+      <address class="address">12/4 Sandal Mandapam Lane, Mylapore, Chennai 600004</address>
+      <dl class="hours">
+        <div><dt>Tuesday to Sunday</dt><dd>9 to 6</dd></div>
+        <div><dt>Monday</dt><dd>Closed</dd></div>
+      </dl>
+      <p class="visit-note">Please arrive five minutes early. We will hold your chair for you.</p>
+    </div>
+    <div class="contact-stack">
+      <a class="contact-link" href="tel:+919845012378">
+        <span>Call the studio<small>+91 98450 12378</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </a>
+      <a class="contact-link" href="https://wa.me/919845012378">
+        <span>Message on WhatsApp<small>Replies within working hours</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Sandalwood Dental Studio is a fictional studio in Mylapore.</span>
+    <span>Design portfolio piece, not a live business.</span>
+  </div>
+</footer>
+
+<div class="nc-bar" role="group" aria-label="Call or book">
+  <a class="nc-call" href="tel:+919845012378"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call</a>
+  <a class="nc-book" href="#contact">Book</a>
+</div>
+<script>
+/* nocap:polish v1 */
+(function () {
+  var bar = document.querySelector('.nc-bar');
+  if (!bar) return;
+  // Match page padding and the WhatsApp float to the bar's real height (larger text sizes, safe areas).
+  function fit() {
+    if (bar.offsetHeight) document.documentElement.style.setProperty('--nc-bar-h', bar.offsetHeight + 'px');
+  }
+  fit();
+  addEventListener('resize', fit);
+  // Without IntersectionObserver the demo's own scroll reveal never fires; show everything instead.
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
