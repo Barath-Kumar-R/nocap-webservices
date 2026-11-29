@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Willow Women&#39;s Health · Anna Nagar</title>
+<meta name="description" content="Willow Women's Health, a fictional women's health clinic in Anna Nagar. Design portfolio piece, not a live business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Mulish:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F4; --ink:#2A2634; --muted:#5E5868; --rule:#E2DBD0;
+    --olive:#56603A; --olive-hover:#434C2C;
+    --lav:#E4DEF2; --lav-hover:#D6CCEA; --lav-ink:#3C3450;
+    --peach:#F4DCCB; --peach-line:#B9785B; --leaf:#7D8760; --leaf-soft:#A3AB80;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:24px;}
+  body{background:var(--paper); color:var(--ink); font-family:'Mulish','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;}
+  h1, h2, h3, .serif{font-family:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif; font-weight:400; color:var(--ink);}
+  p{font-size:17px; line-height:1.7; color:var(--muted); text-wrap:pretty;}
+  h2{text-wrap:balance;}
+  a{color:inherit;}
+  dl, ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 clamp(20px,5vw,64px);}
+
+  /* Header */
+  .site-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0;}
+  .logo{display:inline-flex; align-items:center; gap:8px; min-width:44px; min-height:44px; font-family:'Bodoni Moda',Didot,Georgia,serif; font-size:26px; color:var(--ink); text-decoration:none; letter-spacing:0.01em;}
+  .logo svg{width:28px; height:28px; flex:none;}
+  .nav-links{display:flex; align-items:center; gap:4px;}
+  .nav-links a{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:16px; color:var(--muted); text-decoration:none;}
+  .nav-links a:hover{color:var(--ink);}
+
+  /* Buttons: olive primary, lavender secondary, both pills */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 28px; border-radius:999px; border:2px solid var(--olive); background:var(--olive); color:var(--paper); font-family:'Mulish',sans-serif; font-size:16px; font-weight:700; text-decoration:none; letter-spacing:0.01em; transition:background-color .3s ease, border-color .3s ease;}
+  .btn:hover{background:var(--olive-hover); border-color:var(--olive-hover);}
+  .btn-soft{background:var(--lav); border-color:var(--lav); color:var(--lav-ink);}
+  .btn-soft:hover{background:var(--lav-hover); border-color:var(--lav-hover); color:var(--lav-ink);}
+  .nav-book{min-height:44px; padding:0 22px;}
+
+  /* Hero: a text card overlaps the illustration */
+  .hero{position:relative; padding-top:56px; padding-bottom:120px;}
+  .hero-grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px; align-items:center;}
+  .hero-card{grid-column:1 / 8; grid-row:1; position:relative; z-index:2; background:#FFFFFF; padding:56px 56px 52px; border-radius:24px 24px 170px 24px; box-shadow:0 1px 0 rgba(42,38,52,.06), 0 28px 48px -30px rgba(42,38,52,.28);}
+  .hero-art{grid-column:6 / 13; grid-row:1; position:relative; z-index:1;}
+  .hero-art svg{width:100%; height:auto; display:block;}
+  .place{display:block; font-size:15px; font-weight:600; color:var(--lav-ink); letter-spacing:0.02em; margin-bottom:22px;}
+  .place::before{content:""; display:inline-block; width:28px; height:1px; background:var(--olive); vertical-align:middle; margin-right:12px;}
+  .hero h1{font-size:clamp(44px,6vw,80px); line-height:1.04; letter-spacing:-0.012em; max-width:14ch;}
+  .hero h1 em{font-style:italic; color:var(--olive);}
+  .hero-lede{margin-top:28px; font-size:18px; max-width:44ch; color:var(--muted);}
+  .hero-actions{margin-top:36px; display:flex; flex-wrap:wrap; gap:14px;}
+  .hero-fee{margin-top:22px; font-size:15px; color:var(--muted);}
+
+  /* Services: a calm list with prices on the right */
+  .care{padding-top:112px; padding-bottom:104px;}
+  .care-grid{display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); column-gap:80px; align-items:start;}
+  .care h2, .doctor h2, .visit h2{font-size:clamp(32px,4vw,50px); line-height:1.16; max-width:16ch;}
+  .care-intro p{margin-top:24px; max-width:34ch;}
+  .care-list{border-top:1px solid var(--rule);}
+  .care-list li{display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:32px; row-gap:8px; padding:30px 0; border-bottom:1px solid var(--rule);}
+  .care-list h3{font-size:26px; line-height:1.2; grid-column:1;}
+  .care-list p{grid-column:1; font-size:16px; max-width:50ch;}
+  .price{grid-column:2; grid-row:1; font-family:'Bodoni Moda',Didot,Georgia,serif; font-size:24px; line-height:1.2; text-align:right; white-space:nowrap; color:var(--ink);}
+  .price small{display:block; font-family:'Mulish',sans-serif; font-size:14px; color:var(--muted); margin-bottom:2px;}
+  .care-note{margin-top:28px; font-size:16px; color:var(--muted);}
+
+  /* Doctor: a full-width peach band with willow line art */
+  .doctor{background:var(--peach); padding:112px 0; position:relative; overflow:hidden;}
+  .doctor-grid{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:72px; align-items:center;}
+  .doctor-art svg{width:100%; max-width:400px; height:auto; display:block; margin-left:-24px;}
+  .doctor h2{margin-bottom:26px;}
+  .doctor-text > p{max-width:60ch;}
+  .facts{display:grid; grid-template-columns:1fr 1fr; gap:22px 32px; margin-top:36px; padding-top:28px; border-top:1px solid rgba(42,38,52,.18);}
+  .facts dt{font-size:15px; color:var(--muted);}
+  .facts dd{font-family:'Bodoni Moda',Didot,Georgia,serif; font-size:21px; line-height:1.3; color:var(--ink); margin-top:4px;}
+  .pull{margin-top:40px; padding-left:22px; border-left:2px solid var(--olive); font-family:'Bodoni Moda',Didot,Georgia,serif; font-size:26px; line-height:1.35; color:var(--ink);}
+
+  /* Visit: heading on top, then week rows with typical openings */
+  .visit{padding-top:112px; padding-bottom:104px;}
+  .visit-head{max-width:620px;}
+  .visit-head p{margin-top:24px; max-width:56ch;}
+  .week{margin-top:52px; border-top:1px solid var(--rule);}
+  .week li{display:grid; grid-template-columns:150px minmax(0,1fr); column-gap:24px; align-items:center; padding:20px 0; border-bottom:1px solid var(--rule);}
+  .day{font-family:'Bodoni Moda',Didot,Georgia,serif; font-size:26px; color:var(--ink);}
+  .slots{display:flex; flex-wrap:wrap; gap:10px;}
+  .slot{display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:999px; border:1px solid var(--rule); background:#FFFFFF; font-size:16px; font-variant-numeric:tabular-nums; color:var(--ink);}
+  .slot.is-off{background:transparent; color:var(--muted); border-style:dashed;}
+  .visit-foot{margin-top:40px; display:flex; flex-wrap:wrap; align-items:center; gap:20px 28px;}
+  .visit-foot p{font-size:16px; max-width:40ch;}
+
+  /* Contact: a lavender panel with an arch top */
+  .contact{padding-top:0; padding-bottom:112px;}
+  .contact-panel{background:var(--lav); border-radius:220px 220px 28px 28px; padding:88px 64px 64px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:64px; row-gap:40px; align-items:start;}
+  .contact h2{font-size:clamp(32px,4vw,50px); line-height:1.16; max-width:15ch;}
+  .contact-panel p{color:var(--lav-ink);}
+  .info{display:grid; gap:0; border-top:1px solid rgba(60,52,80,.25);}
+  .info div{display:grid; grid-template-columns:110px minmax(0,1fr); gap:16px; padding:16px 0; border-bottom:1px solid rgba(60,52,80,.25);}
+  .info dt{font-size:15px; color:var(--lav-ink); opacity:.85;}
+  .info dd{font-size:17px; color:var(--ink);}
+  .info a{display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; text-decoration-thickness:1px; color:var(--ink);}
+  .contact-actions{display:flex; flex-direction:column; align-items:stretch; gap:14px;}
+  .contact-actions .note{font-size:15px; color:var(--lav-ink);}
+
+  footer{padding:0 0 48px;}
+  footer .wrap{font-size:15px; color:var(--muted); border-top:1px solid var(--rule); padding-top:28px;}
+
+  /* Hero art and botanical details: decorative, never carry text */
+  .sprig{fill:none; stroke:var(--leaf); stroke-width:1.6; stroke-linecap:round;}
+
+  /* Vine signature: a fixed line down the left margin, drawn by scroll progress (1024px and wider) */
+  .vine{position:fixed; left:14px; top:0; width:52px; height:100vh; z-index:1; pointer-events:none; color:var(--leaf);}
+  .vine path{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round;}
+  .vine .lf{fill:var(--leaf); fill-opacity:.35; stroke-width:1.2;}
+  @media (min-width:1024px){ .wrap{padding-left:96px;} }
+  @media (max-width:1023px){ .vine{display:none;} }
+
+  @media (max-width:900px){
+    .hero-card{grid-column:1 / 10; padding:48px 44px 46px;}
+    .hero-art{grid-column:5 / 13;}
+    .care-grid{grid-template-columns:1fr; row-gap:48px;}
+    .doctor-grid{grid-template-columns:1fr; row-gap:48px;}
+    .doctor-art svg{margin-left:0; max-width:320px;}
+    .contact-panel{grid-template-columns:1fr; padding:72px 40px 48px;}
+  }
+  @media (max-width:720px){
+    body{font-size:17px;}
+    .logo{font-size:22px; gap:6px;}
+    .nav-links{gap:0;}
+    .nav-links a{padding:0 8px; font-size:15px;}
+    .nav-links .nav-book{display:none;}
+    .hero{padding-top:24px; padding-bottom:72px;}
+    .hero-grid{display:block;}
+    .hero-card{padding:34px 24px 36px; border-radius:20px 20px 110px 20px; box-shadow:0 24px 40px -28px rgba(42,38,52,.3);}
+    .hero h1{font-size:clamp(40px,11vw,52px);}
+    .hero-art{margin:-44px 0 0 auto; width:88%;}
+    .hero-actions .btn{width:100%;}
+    .hero-actions{flex-direction:column; align-items:stretch;}
+    .care, .visit{padding-top:88px; padding-bottom:80px;}
+    .care-list li{grid-template-columns:1fr; padding:26px 0;}
+    .price{grid-column:1; grid-row:auto; text-align:left;}
+    .price small{display:inline; margin:0 8px 0 0;}
+    .doctor{padding:88px 0;}
+    .facts{grid-template-columns:1fr;}
+    .pull{font-size:23px;}
+    .week li{grid-template-columns:1fr; row-gap:12px; padding:22px 0;}
+    .visit-foot .btn{width:100%;}
+    .contact{padding-bottom:80px;}
+    .contact-panel{border-radius:140px 140px 24px 24px; padding:64px 24px 40px;}
+    .info div{grid-template-columns:1fr; gap:4px;}
+    .contact-actions .btn{width:100%;}
+  }
+/* nocap:polish v1 */
+:root{--nc-bg:#2A2634;--nc-fg:#FBF8F4;--nc-accent:#56603A;--nc-on-accent:#FBF8F4;--nc-radius:10px;--nc-bar-h:calc(65px + env(safe-area-inset-bottom,0px))}
+:focus-visible{outline:3px solid #111!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
+.nc-bar{display:none}
+@media (max-width:720px){
+  html{scroll-padding-bottom:var(--nc-bar-h)}
+  body{padding-bottom:var(--nc-bar-h)}
+  .nc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--nc-bg);border-top:1px solid rgba(128,128,128,.4);font-size:16px;font-weight:700;line-height:1.2}
+  .nc-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--nc-fg);border-radius:var(--nc-radius);color:var(--nc-fg);text-decoration:none}
+  .nc-bar a.nc-book{background:var(--nc-accent);border-color:var(--nc-accent);color:var(--nc-on-accent)}
+  .nc-bar svg{width:20px;height:20px;flex:none}
+  body .wa-float{bottom:calc(var(--nc-bar-h) + 14px)}
+  body:has(.wa-float){padding-bottom:calc(var(--nc-bar-h) + 72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  [class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+<noscript><style>[class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript>
+</head>
+<body>
+
+<svg class="vine" data-signature="vine-grow" aria-hidden="true" focusable="false" viewBox="0 0 56 1000" preserveAspectRatio="xMidYMid meet">
+  <path d="M28 0 C12 120 44 220 26 340 S8 520 34 640 S50 820 26 1000"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(27 96) rotate(-28)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(24 150) rotate(200)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(36 268) rotate(-34)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(14 352) rotate(206)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(33 468) rotate(-24)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(12 548) rotate(204)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(36 660) rotate(-30)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(16 748) rotate(200)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(40 862) rotate(-26)"/>
+  <path class="lf" d="M0 0 q9 -13 24 0 q-15 13 -24 0z" transform="translate(22 952) rotate(206)"/>
+</svg>
+
+<header class="wrap">
+  <nav class="site-nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Willow Women's Health, back to top">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="#56603A" stroke-width="1.6" stroke-linecap="round" d="M14 26 V8 M14 8 C 8 8 5 3 4 2 M14 8 C 20 8 23 3 24 2 M14 16 C 9 15 6 12 5 10 M14 16 C 19 15 22 12 23 10"/></svg>
+      Willow
+    </a>
+    <div class="nav-links">
+      <a href="#care">Care</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-soft nav-book" href="#contact">Book</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero wrap" id="top">
+    <div class="hero-grid">
+      <div class="hero-card">
+        <span class="place">Anna Nagar, Chennai</span>
+        <h1>Unhurried care for women, <em>at every stage of life</em>.</h1>
+        <p class="hero-lede">Willow is a small women&#39;s health practice in Anna Nagar. Gynaecology, antenatal care and well-woman reviews, with time set aside to talk.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Book a consultation</a>
+          <a class="btn btn-soft" href="#care">See our care</a>
+        </div>
+        <div class="hero-fee">Consultation from Rs 700. Prices are in rupees.</div>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 480 600" role="img" aria-label="Line drawing of a doctor in a white coat, standing in a stone arch and holding a willow sprig">
+          <path d="M70 600V250a170 170 0 0 1 340 0V600Z" fill="#F4DCCB"/>
+          <path d="M104 600V262a136 136 0 0 1 272 0V600Z" fill="#E4DEF2"/>
+          <circle cx="404" cy="120" r="30" fill="#E4DEF2" opacity=".9"/>
+          <g fill="#D9957A">
+            <circle cx="376" cy="292" r="6"/><circle cx="386" cy="278" r="5"/><circle cx="372" cy="270" r="4.5"/>
+            <circle cx="60" cy="236" r="5"/><circle cx="50" cy="248" r="4"/>
+          </g>
+          <path d="M92 520 C60 470 80 420 52 380 M80 470 C62 470 56 456 58 448 M66 430 C84 428 90 414 88 404" fill="none" stroke="#56603A" stroke-width="1.6" stroke-linecap="round"/>
+          <g fill="#7D8760" opacity=".8">
+            <ellipse cx="62" cy="474" rx="4.5" ry="14" transform="rotate(-30 62 474)"/>
+            <ellipse cx="82" cy="430" rx="4.5" ry="14" transform="rotate(24 82 430)"/>
+            <ellipse cx="60" cy="400" rx="4" ry="12" transform="rotate(-20 60 400)"/>
+          </g>
+          <path d="M70 600V250a170 170 0 0 1 340 0V600Z" fill="none" stroke="#2A2634" stroke-width="1.6"/>
+          <path d="M30 600H450" stroke="#2A2634" stroke-width="1.6"/>
+          <path d="M150 600C150 470 180 400 240 384C300 400 330 470 330 600" fill="#FBF8F4" stroke="#2A2634" stroke-width="1.8"/>
+          <path d="M222 384V356M258 384V356" stroke="#2A2634" stroke-width="1.8" fill="none"/>
+          <ellipse cx="240" cy="316" rx="40" ry="48" fill="#F6D9C6" stroke="#2A2634" stroke-width="1.8"/>
+          <path d="M200 312C194 268 214 254 240 254C268 254 286 270 280 312C272 290 262 282 240 282C218 282 208 290 200 312Z" fill="#2A2634"/>
+          <circle cx="262" cy="246" r="16" fill="#2A2634"/>
+          <path d="M206 384L240 452L274 384" fill="none" stroke="#2A2634" stroke-width="1.6"/>
+          <path d="M240 452V600" stroke="#2A2634" stroke-width="1.2"/>
+          <path d="M216 400C206 450 226 470 240 470C254 470 270 450 264 400" fill="none" stroke="#2A2634" stroke-width="1.6"/>
+          <path d="M330 600C334 520 318 484 302 472" fill="none" stroke="#2A2634" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="296" cy="468" rx="11" ry="9" fill="#F6D9C6" stroke="#2A2634" stroke-width="1.5"/>
+          <path d="M296 466C310 420 330 380 368 340" fill="none" stroke="#56603A" stroke-width="2" stroke-linecap="round"/>
+          <g fill="#7D8760">
+            <ellipse cx="318" cy="418" rx="4.5" ry="17" transform="rotate(-60 318 418)"/>
+            <ellipse cx="336" cy="392" rx="4.5" ry="17" transform="rotate(-20 336 392)"/>
+            <ellipse cx="350" cy="366" rx="4" ry="15" transform="rotate(-70 350 366)" fill="#A3AB80"/>
+            <ellipse cx="358" cy="346" rx="4" ry="14" transform="rotate(10 358 346)" fill="#A3AB80"/>
+            <ellipse cx="308" cy="436" rx="4" ry="14" transform="rotate(-100 308 436)" fill="#A3AB80"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="care wrap" id="care">
+    <div class="care-grid">
+      <div class="care-intro">
+        <h2>Care we offer, one visit at a time</h2>
+        <p>Most visits are planned around you. Your doctor confirms the details of every test and schedule at your first consultation.</p>
+      </div>
+      <div>
+        <ul class="care-list">
+          <li>
+            <h3>Consultation</h3>
+            <span class="price"><small>From</small>Rs 700</span>
+            <p>A first conversation about your history, cycles and goals. Typically about 30 minutes, with time for questions.</p>
+          </li>
+          <li>
+            <h3>Antenatal package</h3>
+            <span class="price"><small>From</small>Rs 2,500</span>
+            <p>Visits through pregnancy, with the usual scans and blood tests set out at the start. Your doctor confirms the schedule for you.</p>
+          </li>
+          <li>
+            <h3>Well-woman review</h3>
+            <span class="price"><small>Ask at booking</small></span>
+            <p>A yearly look at general health, blood pressure and the screenings typical for your age. Your doctor confirms what applies to you.</p>
+          </li>
+          <li>
+            <h3>Postnatal check-up</h3>
+            <span class="price"><small>Ask at booking</small></span>
+            <p>A visit to review recovery, feeding and the pelvic floor, typically about six weeks after delivery.</p>
+          </li>
+          <li>
+            <h3>Menopause conversation</h3>
+            <span class="price"><small>Ask at booking</small></span>
+            <p>A calm talk about symptoms and the options open to you. No plan is handed over at the first visit unless you want one.</p>
+          </li>
+        </ul>
+        <p class="care-note">Prices are in rupees. Your doctor confirms the final plan before any treatment starts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="doctor" id="doctor">
+    <div class="wrap doctor-grid">
+      <div class="doctor-art">
+        <svg viewBox="0 0 400 480" aria-hidden="true" focusable="false">
+          <path d="M40 470C120 340 160 220 262 60" fill="none" stroke="#B9785B" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M120 300C150 250 170 220 200 170" fill="none" stroke="#B9785B" stroke-width="1.2" stroke-linecap="round"/>
+          <g fill="#FBF8F4" stroke="#B9785B" stroke-width="1.2">
+            <ellipse cx="80" cy="432" rx="6" ry="30" transform="rotate(-38 80 432)"/>
+            <ellipse cx="102" cy="382" rx="6" ry="30" transform="rotate(24 102 382)"/>
+            <ellipse cx="120" cy="330" rx="6" ry="30" transform="rotate(-44 120 330)"/>
+            <ellipse cx="146" cy="278" rx="6" ry="30" transform="rotate(16 146 278)"/>
+            <ellipse cx="170" cy="222" rx="6" ry="30" transform="rotate(-50 170 222)"/>
+            <ellipse cx="200" cy="170" rx="6" ry="28" transform="rotate(12 200 170)"/>
+            <ellipse cx="226" cy="122" rx="6" ry="26" transform="rotate(-40 226 122)"/>
+            <ellipse cx="248" cy="82" rx="5" ry="22" transform="rotate(18 248 82)"/>
+            <ellipse cx="152" cy="250" rx="5" ry="22" transform="rotate(-64 152 250)"/>
+            <ellipse cx="96" cy="402" rx="5" ry="22" transform="rotate(70 96 402)"/>
+          </g>
+          <circle cx="300" cy="380" r="54" fill="#E4DEF2" opacity=".85"/>
+          <g fill="none" stroke="#56603A" stroke-width="1.4">
+            <path d="M300 380m0-38a38 38 0 1 0 0 76a24 24 0 1 1 0-76"/>
+          </g>
+        </svg>
+      </div>
+      <div class="doctor-text">
+        <h2>Meet Dr. Revathi Krishnan</h2>
+        <p>Dr. Revathi Krishnan has practised obstetrics and gynaecology in Chennai for more than fourteen years. She started Willow to keep visits slow and personal, with room for every question.</p>
+        <dl class="facts">
+          <div><dt>Training</dt><dd>Obstetrics and gynaecology</dd></div>
+          <div><dt>In Anna Nagar</dt><dd>Since 2016</dd></div>
+          <div><dt>Sees</dt><dd>Women of all ages</dd></div>
+          <div><dt>Speaks</dt><dd>Tamil and English</dd></div>
+        </dl>
+        <blockquote class="pull">
+          <p>I would rather explain a plan twice than rush it once.</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit wrap" id="visit">
+    <div class="visit-head">
+      <h2>Find a time that suits you</h2>
+      <p>Clinic hours are Monday to Saturday, 10 to 6. The times below are typical openings. The front desk confirms your slot when you message or call.</p>
+    </div>
+    <ul class="week" aria-label="Typical openings this week">
+      <li><span class="day">Monday</span><span class="slots"><span class="slot">10:00</span><span class="slot">11:30</span><span class="slot">15:00</span><span class="slot">17:00</span></span></li>
+      <li><span class="day">Tuesday</span><span class="slots"><span class="slot">10:30</span><span class="slot">12:00</span><span class="slot">16:00</span></span></li>
+      <li><span class="day">Wednesday</span><span class="slots"><span class="slot">10:00</span><span class="slot">11:00</span><span class="slot">16:30</span></span></li>
+      <li><span class="day">Thursday</span><span class="slots"><span class="slot">11:00</span><span class="slot is-off">Lunch</span><span class="slot">15:30</span><span class="slot">17:30</span></span></li>
+      <li><span class="day">Friday</span><span class="slots"><span class="slot">10:00</span><span class="slot">12:30</span><span class="slot">16:00</span></span></li>
+      <li><span class="day">Saturday</span><span class="slots"><span class="slot">10:00</span><span class="slot">11:00</span></span></li>
+    </ul>
+    <div class="visit-foot">
+      <a class="btn btn-soft" href="#contact">Ask about a time</a>
+      <p>A consultation runs about 30 minutes. Sunday is closed.</p>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contact">
+    <div class="contact-panel">
+      <div>
+        <h2>Visit us in Anna Nagar</h2>
+        <p style="margin-top:22px">Second floor, 22 Arcot Lane, Anna Nagar, Chennai 600040. Parking is on the street outside, with a lift to the clinic.</p>
+      </div>
+      <div>
+        <dl class="info">
+          <div><dt>Hours</dt><dd>Monday to Saturday, 10 to 6. Closed on Sunday.</dd></div>
+          <div><dt>Locality</dt><dd>Anna Nagar, Chennai</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+9198XXXXXXXX">+91 98XXX XXXXX</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/9198XXXXXXXX">Message the front desk</a></dd></div>
+        </dl>
+        <div class="contact-actions" style="margin-top:32px">
+          <a class="btn" href="tel:+9198XXXXXXXX">Call the front desk</a>
+          <a class="btn btn-soft" href="https://wa.me/9198XXXXXXXX">Message on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div>Willow Women&#39;s Health is a fictional clinic in Anna Nagar, Chennai. Design portfolio piece, not a live business.</div>
+</footer>
+
+<script>
+/* vine-grow: the vine is drawn in proportion to scroll progress. Throttled scroll listener, no animation loop.
+   Reduced motion keeps the vine fully drawn and static; without JS it is fully drawn too. */
+(function () {
+  var vine = document.querySelector('[data-signature="vine-grow"]');
+  if (!vine || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var parts = [].slice.call(vine.querySelectorAll('path')).map(function (el) {
+    var len = el.getTotalLength();
+    el.style.strokeDasharray = len;
+    return { el: el, len: len, leaf: el.classList.contains('lf') };
+  });
+  var last = -1;
+  function update() {
+    var room = document.documentElement.scrollHeight - window.innerHeight;
+    var p = room > 0 ? Math.min(1, Math.max(0, window.scrollY / room)) : 0;
+    if (Math.abs(p - last) < 0.002) return;
+    last = p;
+    parts.forEach(function (o) {
+      o.el.style.strokeDashoffset = o.len * (1 - p);
+      if (o.leaf) o.el.style.fillOpacity = (0.35 * p).toFixed(3);
+    });
+  }
+  var timer = null;
+  function onScroll() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; update(); }, 100);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+<div class="nc-bar" role="group" aria-label="Call or book">
+  <a class="nc-call" href="tel:+9198XXXXXXXX"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call</a>
+  <a class="nc-book" href="#contact">Book</a>
+</div>
+<script>
+/* nocap:polish v1 */
+(function () {
+  var bar = document.querySelector('.nc-bar');
+  if (!bar) return;
+  // Match page padding and the WhatsApp float to the bar's real height (larger text sizes, safe areas).
+  function fit() {
+    if (bar.offsetHeight) document.documentElement.style.setProperty('--nc-bar-h', bar.offsetHeight + 'px');
+  }
+  fit();
+  addEventListener('resize', fit);
+  // Without IntersectionObserver the demo's own scroll reveal never fires; show everything instead.
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
