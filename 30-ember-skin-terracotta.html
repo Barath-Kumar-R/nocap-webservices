@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember Skin and Laser · T. Nagar</title>
+<meta name="description" content="Ember Skin and Laser, a fictional skin and laser clinic in T. Nagar. Design portfolio piece, not a live business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terra:#A8482A; --terra-ink:#7A2E17; --cream:#FFF6EC; --blush:#F7E4D6; --paper:#FBEFE5;
+    --ink:#2E150C; --muted:#5E3424; --peach:#FFD9BC; --line:#E8C9B5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Schibsted Grotesk',Helvetica,Arial,sans-serif; font-size:17px; line-height:1.65; background:var(--blush); color:var(--ink); -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Familjen Grotesk',Helvetica,Arial,sans-serif; font-weight:600; line-height:1.05; letter-spacing:-0.02em;}
+  a{color:inherit;}
+  p{text-wrap:pretty;}
+  h2{text-wrap:balance; font-size:clamp(34px,4.4vw,56px); max-width:640px;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+
+  /* Hero: full-bleed terracotta, one short headline, floating cream pill nav */
+  .hero{background:var(--terra); color:var(--cream); padding:0 0 220px; position:relative;}
+  .bar{position:sticky; top:14px; z-index:50; margin-top:22px; display:flex; align-items:center; justify-content:space-between; gap:12px 16px; flex-wrap:wrap; background:var(--cream); color:var(--ink); border-radius:999px; padding:6px 8px 6px 22px; box-shadow:0 12px 32px rgba(46,21,12,.22);}
+  .logo{display:inline-flex; align-items:center; min-height:44px; font-family:'Familjen Grotesk',sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.01em; text-decoration:none;}
+  .links{display:flex; align-items:center; gap:2px; flex-wrap:wrap;}
+  .links a{display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:999px; font-size:16px; text-decoration:none; color:var(--ink); transition:background .3s ease;}
+  .links a:hover{background:var(--blush);}
+  .btn-line{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border:1.5px solid var(--ink); border-radius:999px; font-size:16px; font-weight:600; text-decoration:none; color:var(--ink); transition:background .3s ease;}
+  .btn-line:hover{background:var(--ink); color:var(--cream);}
+
+  .hero-main{margin-top:64px;}
+  .place{font-size:16px; color:var(--cream); font-weight:500;}
+  h1{font-size:clamp(56px,10.6vw,152px); line-height:.92; letter-spacing:-0.04em; max-width:1000px; margin-top:20px;}
+  h1 em{font-style:normal; color:var(--peach);}
+  .hero-body{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; margin-top:36px;}
+  .hero p{font-size:19px; line-height:1.6; max-width:520px;}
+  .hero-actions{margin-top:36px; display:flex; align-items:center; gap:14px 30px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:0 34px; border-radius:999px; background:var(--cream); color:var(--ink); font-family:'Familjen Grotesk',sans-serif; font-size:19px; font-weight:600; text-decoration:none; transition:transform .3s ease, background .3s ease;}
+  .btn:hover{background:var(--peach);}
+  .text-link{display:inline-flex; align-items:center; min-height:44px; color:var(--cream); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; font-size:17px;}
+  .art{width:100%; max-width:400px; height:auto; justify-self:end; display:block;}
+
+  /* Strip: three cards that overlap the hero's lower edge; the script lifts it into place over the first 300px */
+  .strip-wrap{position:relative; z-index:3; margin-top:-150px;}
+  .strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:start;}
+  .card{padding:38px 34px 40px; border-radius:6px; min-height:280px; display:flex; flex-direction:column; gap:14px;}
+  .card h3{font-size:30px;}
+  .card p{font-size:17px; line-height:1.6;}
+  .card-about{background:var(--cream); color:var(--ink);}
+  .card-svc{background:var(--ink); color:var(--cream); margin-top:52px;}
+  .card-svc a{color:var(--peach); min-height:44px; display:inline-flex; align-items:center; font-weight:500;}
+  .card-news{background:var(--peach); color:var(--ink); margin-top:18px;}
+  .date{font-size:15px; font-weight:600; color:var(--terra-ink);}
+
+  /* Popular treatments: heading beside a ruled list of rows */
+  .treatments{padding:112px 0 120px;}
+  .split{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:72px; align-items:start;}
+  .intro p{margin-top:24px; color:var(--muted); max-width:420px; font-size:17px;}
+  .menu{list-style:none; border-bottom:1px solid var(--line);}
+  .menu li{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding:30px 0; border-top:1px solid var(--line);}
+  .menu h3{font-size:26px;}
+  .menu p{margin-top:8px; color:var(--muted); font-size:17px; max-width:440px;}
+  .price{font-family:'Familjen Grotesk',sans-serif; font-size:26px; font-weight:600; color:var(--terra-ink); white-space:nowrap; text-align:right;}
+  .price small{display:block; font-family:'Schibsted Grotesk',sans-serif; font-size:15px; font-weight:500; color:var(--muted);}
+  .note{margin-top:28px; color:var(--muted); font-size:16px; max-width:640px;}
+
+  /* Credentials: a dark band with its own heading layout */
+  .credentials{background:var(--ink); color:var(--cream); padding:112px 0;}
+  .cred-grid{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:72px; align-items:start;}
+  .creds{list-style:none; border-top:1px solid rgba(255,246,236,.28);}
+  .creds li{padding:22px 0; border-bottom:1px solid rgba(255,246,236,.28); font-size:19px; line-height:1.5;}
+  .cred-note{margin-top:34px; color:var(--peach); font-size:17px; max-width:560px;}
+
+  /* Questions: native details, so the answers work without script */
+  .questions{background:var(--paper); padding:112px 0;}
+  .q-grid{display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:72px; align-items:start;}
+  .q-grid > div:first-child p{margin-top:22px; color:var(--muted); max-width:300px;}
+  .qs{border-bottom:1px solid var(--line);}
+  details{border-top:1px solid var(--line);}
+  summary{list-style:none; cursor:pointer; min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:20px; font-family:'Familjen Grotesk',sans-serif; font-size:23px; font-weight:500; padding:10px 0;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+"; flex:none; font-size:30px; line-height:1; transition:transform .3s ease;}
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{padding:0 0 26px; max-width:640px; color:var(--muted); font-size:17px;}
+
+  /* Visit: cream band with the hours, the locality, the address and the contact links */
+  .visit{background:var(--cream); padding:112px 0 120px;}
+  .visit-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:start;}
+  .facts{list-style:none; margin-top:34px; border-top:1px solid var(--line);}
+  .facts div{display:grid; grid-template-columns:110px minmax(0,1fr); gap:16px; padding:16px 0; border-bottom:1px solid var(--line);}
+  .facts dt{color:var(--muted);}
+  .facts dd{color:var(--ink); font-weight:500;}
+  .contact-actions{display:flex; flex-direction:column; align-items:flex-start; gap:22px; padding-top:8px;}
+  .tel{display:inline-flex; align-items:center; gap:12px; min-height:60px; padding:0 30px; border-radius:999px; background:var(--terra); color:var(--cream); font-family:'Familjen Grotesk',sans-serif; font-size:21px; font-weight:600; text-decoration:none; transition:background .3s ease;}
+  .tel:hover{background:var(--terra-ink);}
+  .tel span{font-weight:500;}
+  .contact-actions .text-link{color:var(--terra-ink); font-weight:500;}
+  .contact-actions p{color:var(--muted); font-size:17px; max-width:420px;}
+
+  footer{background:var(--ink); color:var(--peach); padding:40px 0 48px; font-size:15px;}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 28px;}
+
+  html{scroll-padding-top:90px;}
+  :focus-visible{outline:3px solid #111; outline-offset:2px;}
+
+  @media (max-width:1040px){
+    .strip{grid-template-columns:1fr;}
+    .strip-wrap{margin-top:-120px;}
+    .card-svc{margin-top:0;}
+    .card-news{margin-top:0;}
+    .card{min-height:0;}
+    .card-about{margin-right:40px;}
+    .card-svc{margin-left:40px; margin-right:0;}
+    .card-news{margin-right:40px;}
+  }
+  @media (max-width:900px){
+    .hero-body{grid-template-columns:minmax(0,1fr);}
+    .art{justify-self:start; max-width:340px; margin-top:24px;}
+    .split, .cred-grid, .q-grid, .visit-grid{grid-template-columns:minmax(0,1fr); gap:48px;}
+    .treatments, .credentials, .questions, .visit{padding:88px 0;}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 16px;}
+    .hero{padding-bottom:110px;}
+    .bar{top:8px; border-radius:28px; padding:6px 10px 10px 16px; margin-top:12px;}
+    .links{width:100%; justify-content:space-between; gap:0;}
+    .links a{padding:0 8px; font-size:16px;}
+    .nav-book{display:none;}
+    .hero-main{margin-top:44px;}
+    .hero-body{margin-top:36px;}
+    .hero p{font-size:18px;}
+    .btn{width:100%;}
+    .hero-actions{width:100%;}
+    .text-link{width:100%; justify-content:center;}
+    .strip-wrap{margin-top:-56px;}
+    .card{padding:30px 24px 32px; border-radius:6px;}
+    .card h3{font-size:26px;}
+    .card-about{margin-right:28px;}
+    .card-svc{margin-left:28px;}
+    .card-news{margin-right:0; margin-left:0;}
+    .menu li:nth-child(even){padding-left:24px;}
+    .menu li{gap:14px;}
+    .price{font-size:22px;}
+    summary{font-size:21px;}
+    .facts div{grid-template-columns:86px minmax(0,1fr);}
+  }
+/* nocap:polish v1 */
+:root{--nc-bg:#2E150C;--nc-fg:#FFF6EC;--nc-accent:#A8482A;--nc-on-accent:#FFF6EC;--nc-radius:10px;--nc-bar-h:calc(65px + env(safe-area-inset-bottom,0px))}
+:focus-visible{outline:3px solid #111!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
+.nc-bar{display:none}
+@media (max-width:720px){
+  html{scroll-padding-bottom:var(--nc-bar-h)}
+  body{padding-bottom:var(--nc-bar-h)}
+  .nc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--nc-bg);border-top:1px solid rgba(128,128,128,.4);font-size:16px;font-weight:700;line-height:1.2}
+  .nc-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid var(--nc-fg);border-radius:var(--nc-radius);color:var(--nc-fg);text-decoration:none}
+  .nc-bar a.nc-book{background:var(--nc-accent);border-color:var(--nc-accent);color:var(--nc-on-accent)}
+  .nc-bar svg{width:20px;height:20px;flex:none}
+  body .wa-float{bottom:calc(var(--nc-bar-h) + 14px)}
+  body:has(.wa-float){padding-bottom:calc(var(--nc-bar-h) + 72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  [class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important}
+}
+</style>
+<noscript><style>[class*="reveal"],[data-reveal],.fade-in,.fade-up{opacity:1!important;transform:none!important;visibility:visible!important}</style></noscript>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav class="bar" aria-label="Main">
+      <a class="logo" href="#top">Ember Skin and Laser</a>
+      <div class="links"><a href="#treatments">Treatments</a><a href="#results">Results</a><a href="#questions">Questions</a><a href="#contact">Visit</a></div>
+      <a class="btn-line nav-book" href="#contact">Book</a>
+    </nav>
+
+    <div class="hero-main">
+      <div class="place">T. Nagar, Chennai. Monday to Saturday, 10 am to 8 pm.</div>
+      <h1>Skin that <em>still looks like you.</em></h1>
+      <div class="hero-body">
+        <div>
+          <p>Laser hair removal, peels and skin care, planned at a skin check with Dr. Harini Subbu. Laser sessions start from Rs 1,500, and you hear the plan and the price before anything starts.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Book a session</a>
+            <a class="text-link" href="#treatments">See treatments and prices</a>
+          </div>
+        </div>
+        <svg class="art" viewBox="0 0 420 460" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="ember-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#FFF6EC"/></pattern>
+          </defs>
+          <path d="M40 460V200a170 170 0 0 1 340 0V460Z" fill="#F3A27A"/>
+          <path d="M96 460V214a114 114 0 0 1 228 0V460Z" fill="#FFD9BC"/>
+          <circle cx="330" cy="92" r="40" fill="#7A2E17"/>
+          <g fill="none" stroke="#2E150C" stroke-width="4" stroke-linecap="round">
+            <path d="M132 70C104 136 110 226 70 330"/>
+            <path d="M176 44C160 118 168 214 134 304"/>
+            <path d="M226 36C228 112 240 196 222 286"/>
+            <path d="M276 52C296 124 290 214 318 300"/>
+            <path d="M318 84C342 150 336 240 364 332"/>
+          </g>
+          <g fill="#FFF6EC" stroke="#7A2E17" stroke-width="2.5">
+            <circle cx="150" cy="380" r="16"/>
+            <circle cx="230" cy="352" r="16"/>
+            <circle cx="196" cy="416" r="16"/>
+          </g>
+          <g fill="none" stroke="#2E150C" stroke-width="2.5" stroke-linecap="round">
+            <path d="M150 380l-7-14"/><path d="M150 380l10-9"/>
+            <path d="M230 352l-6-13"/><path d="M230 352l11 6"/>
+            <path d="M196 416l-8-12"/><path d="M196 416l9 8"/>
+          </g>
+          <rect x="278" y="356" width="90" height="90" fill="url(#ember-dots)"/>
+          <path d="M420 300H300" stroke="#FFF6EC" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip-wrap">
+  <div class="wrap">
+    <div class="strip" data-signature="strip-slide">
+      <article class="card card-about">
+        <h3>About</h3>
+        <p>Ember is a one-doctor skin studio on the third floor of a quiet T. Nagar building. Dr. Harini Subbu sees every client herself, from the first skin check to the last session.</p>
+      </article>
+      <article class="card card-svc">
+        <h3>Services</h3>
+        <p>Laser hair removal, chemical peels, acne scar review and pigment checks. Each one starts with a consultation.</p>
+        <a href="#treatments">Full list and prices</a>
+      </article>
+      <article class="card card-news">
+        <div class="date">November 2026</div>
+        <h3>News</h3>
+        <p>Saturday evening patch-test slots are now open for first-time laser clients.</p>
+      </article>
+    </div>
+  </div>
+</div>
+
+<section class="treatments" id="treatments">
+  <div class="wrap split">
+    <div class="intro">
+      <h2>Popular treatments</h2>
+      <p>Prices start at the figure shown. Your doctor confirms the details, the number of sessions and the cost at your skin check.</p>
+    </div>
+    <div>
+      <ul class="menu">
+        <li>
+          <div><h3>Laser hair removal</h3><p>Typically 15 to 45 minutes per area, with a course of sessions spaced by several weeks.</p></div>
+          <span class="price"><small>from</small>Rs 1,500</span>
+        </li>
+        <li>
+          <div><h3>Chemical peel</h3><p>Typically one session, with a few days of settling afterwards. Your doctor picks the peel for your skin.</p></div>
+          <span class="price"><small>from</small>Rs 2,000</span>
+        </li>
+        <li>
+          <div><h3>Acne scar review</h3><p>Typically a short series of visits, planned at the first check.</p></div>
+          <span class="price"><small>from</small>Rs 2,500</span>
+        </li>
+        <li>
+          <div><h3>Skin check and plan</h3><p>A full look at your skin, a written plan and no obligation to go ahead.</p></div>
+          <span class="price"><small>adjusted</small>Rs 800</span>
+        </li>
+      </ul>
+      <p class="note">Schedules and procedures are described as typical. The doctor confirms the details for your skin and hair at your visit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="credentials" id="results">
+  <div class="wrap cred-grid">
+    <h2>Credentials and typical results</h2>
+    <div>
+      <ul class="creds">
+        <li>MBBS from a Chennai medical college, with a post-graduate diploma in dermatology.</li>
+        <li>Nine years in clinical skin care, with laser safety training refreshed every year.</li>
+        <li>Skin typing done at every first visit, before any laser is set.</li>
+      </ul>
+      <p class="cred-note">Most clients see less regrowth over a course of sessions. Results differ with skin type, hair type and the care between visits, so the doctor sets expectations at the first consultation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap q-grid">
+    <div>
+      <h2>Questions</h2>
+      <p>Short answers. Ask anything else at the skin check.</p>
+    </div>
+    <div class="qs">
+      <details>
+        <summary>Does laser hair removal hurt?</summary>
+        <p>Most clients describe a quick snap, like a rubber band. Numbing options are talked through at the skin check.</p>
+      </details>
+      <details>
+        <summary>Can I book on a Saturday?</summary>
+        <p>Yes, Saturday slots run until 8 pm. The studio is closed on Sundays.</p>
+      </details>
+      <details>
+        <summary>What should I bring to a first visit?</summary>
+        <p>A list of any medicines you take and the dates of recent treatment on the same area.</p>
+      </details>
+      <details>
+        <summary>Is the skin check charged?</summary>
+        <p>The skin check is Rs 800 and is adjusted against the treatment if you go ahead.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="contact">
+  <div class="wrap visit-grid">
+    <div>
+      <h2>Visit the studio</h2>
+      <dl class="facts">
+        <div><dt>Hours</dt><dd>Monday to Saturday, 10 am to 8 pm</dd></div>
+        <div><dt>Closed</dt><dd>Sundays</dd></div>
+        <div><dt>Locality</dt><dd>T. Nagar, Chennai</dd></div>
+        <div><dt>Address</dt><dd>3rd floor, 22 Shade Lane, T. Nagar, Chennai 600017</dd></div>
+      </dl>
+    </div>
+    <div class="contact-actions">
+      <a class="tel" href="tel:+9198XXXXXXXX"><span>Call</span> <span>+91 98XXX XXXXX</span></a>
+      <a class="text-link" href="https://wa.me/9198XXXXXXXX">Message on WhatsApp</a>
+      <p>Typical visits run 30 to 60 minutes. Dr. Subbu confirms the details at your visit.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Ember Skin and Laser, T. Nagar, Chennai</span>
+    <span>Design portfolio piece, not a live business.</span>
+  </div>
+</footer>
+
+<script>
+  // strip-slide: the cards start 40px lower and rise into place over the first 300px of scroll.
+  // Without script or with reduced motion the strip stays at its final position (no transform is set).
+  (function () {
+    var strip = document.querySelector('[data-signature="strip-slide"]');
+    if (!strip || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var RANGE = 300, DROP = 40, queued = false;
+    function place() {
+      queued = false;
+      var p = Math.min(Math.max(window.scrollY / RANGE, 0), 1);
+      strip.style.transform = 'translateY(' + (DROP * (1 - p)).toFixed(1) + 'px)';
+    }
+    function queue() {
+      if (!queued) { queued = true; requestAnimationFrame(place); }
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    place();
+  })();
+</script>
+<div class="nc-bar" role="group" aria-label="Call or book">
+  <a class="nc-call" href="tel:+9198XXXXXXXX"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call</a>
+  <a class="nc-book" href="#contact">Book</a>
+</div>
+<script>
+/* nocap:polish v1 */
+(function () {
+  var bar = document.querySelector('.nc-bar');
+  if (!bar) return;
+  // Match page padding and the WhatsApp float to the bar's real height (larger text sizes, safe areas).
+  function fit() {
+    if (bar.offsetHeight) document.documentElement.style.setProperty('--nc-bar-h', bar.offsetHeight + 'px');
+  }
+  fit();
+  addEventListener('resize', fit);
+  // Without IntersectionObserver the demo's own scroll reveal never fires; show everything instead.
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
